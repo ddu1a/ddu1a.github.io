@@ -116,7 +116,6 @@ img{display:block;}
 .hero .flower{font-size:clamp(44px,6vw,76px);}
 .hero .kicker{font-size:clamp(11px,1.3vw,15px);}
 .hero h1{font-size:clamp(4.2rem,19vw,15rem);}
-.hero-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
 
 /* ── Sheets ── */
 .folder{position:relative;color:var(--ink);}
@@ -412,7 +411,6 @@ html.light{background:#fff2ba;}
 
 /* ── Polish: hero symbols, index counts, view toggle, contact sheet ── */
 .about-note{max-width:34em;font-size:clamp(14px,1.5vw,17px);line-height:1.6;opacity:.82;text-wrap:pretty;}
-.hero-meta span:last-child{text-align:right;}
 .title-field{position:relative;display:inline-block;max-width:100%;}
 .hero-spark{
   position:absolute;color:var(--mint);font-size:clamp(14px,1.8vw,22px);
@@ -445,22 +443,6 @@ html.light{background:#fff2ba;}
 
 /* Index folder counts */
 .stack .tab-count{margin-left:.4em;font-size:.85em;opacity:.6;font-variant-numeric:tabular-nums;letter-spacing:.06em;}
-
-/* Contact-sheet view toggle in the sticky sheet header */
-.sheet-head{justify-content:space-between;padding-right:var(--pad);}
-.view-toggle{flex:none;align-self:center;margin-left:12px;padding:5px 12px;border:1px solid rgba(255,242,186,.5);border-radius:99px;
-  color:#fff2ba;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
-  transition:background-color .2s ease,color .2s ease;}
-.view-toggle:hover,.view-toggle:focus-visible{background:rgba(255,242,186,.25);}
-.light .view-toggle{color:#0f3c65;border-color:rgba(15,60,101,.45);}
-.light .view-toggle:hover,.light .view-toggle:focus-visible{background:rgba(15,60,101,.12);}
-.grid.is-sheet{columns:auto;column-gap:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:calc(var(--gap) + 8px);counter-reset:frame;}
-.grid.is-sheet .tile{aspect-ratio:1;margin-bottom:0;break-inside:auto;counter-increment:frame;}
-.grid.is-sheet .tile img{height:100%;object-fit:cover;}
-.grid.is-sheet .tile::after{content:counter(frame,decimal-leading-zero);position:absolute;top:8px;left:8px;z-index:1;
-  padding:2px 6px;background:rgba(15,60,101,.78);color:#fff2ba;font-size:10px;font-weight:700;letter-spacing:.08em;
-  font-variant-numeric:tabular-nums;pointer-events:none;}
-.light .grid.is-sheet .tile::after{background:rgba(255,242,186,.86);color:#0f3c65;}
 
 /* Loose-print hover tilt */
 .tile:nth-child(even):hover img{transform:scale(1.035) rotate(.6deg);}
@@ -504,27 +486,26 @@ html.light{background:#fff2ba;}
 <li><a class="sage" style="--x:min(40%, calc(100% - 190px))" href="#designs"><span class="tab">Designs</span></a></li>
     </ul>
     <div class="hero">
-      <div class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg><p class="kicker">Selected work<br>from Tetuan</p></div>
+      <div class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg></div>
       <h1 class="word" id="work-title" aria-label="Archive"><span class="title-field">Archive<span class="hero-spark s1">✦</span><span class="hero-spark s2">✧</span><span class="hero-spark s3 muted">＋</span><span class="hero-spark s4">✳</span><span class="hero-spark s5 muted">◌</span><span class="hero-spark s6">✴</span><span class="hero-spark s7 muted">✶</span><span class="hero-spark s8">⊹</span><span class="hero-spark s9 muted">✧</span><span class="hero-spark s10">＋</span><span class="hero-spark s11 muted">◇</span><span class="hero-spark s12 muted">˚</span><span class="hero-spark s13">✦</span><span class="hero-spark s14">☆</span><span class="hero-spark s15 muted">◌</span><span class="hero-spark s16">·</span><span class="hero-spark s17">✳</span></span></h1>
-      <p class="hero-meta"><span>duaa · Tetuan, Morocco</span><span id="count"></span></p>
     </div>
   </section>
 
   <section id="work" aria-label="Selected work">
     <div class="folder" id="nature">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><h2 class="tab folder-tab">Nature</h2><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><h2 class="tab folder-tab">Nature</h2><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav></div>
       <div class="sheet-body"><div class="grid" id="grid-nature"></div></div>
     </div>
     <div class="folder" id="streets">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><h2 class="tab folder-tab">Streets</h2><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><h2 class="tab folder-tab">Streets</h2><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav></div>
       <div class="sheet-body"><div class="grid" id="grid-streets"></div></div>
     </div>
     <div class="folder" id="architecture">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><h2 class="tab folder-tab">Architecture</h2><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><h2 class="tab folder-tab">Architecture</h2><a class="tab off" href="#designs">Designs</a></nav></div>
       <div class="sheet-body"><div class="grid" id="grid-architecture"></div></div>
     </div>
     <div class="folder" id="designs">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><h2 class="tab folder-tab">Designs</h2></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><h2 class="tab folder-tab">Designs</h2></nav></div>
       <div class="sheet-body"><div class="grid" id="grid-designs"></div></div>
     </div>
     <noscript>
@@ -536,7 +517,7 @@ html.light{background:#fff2ba;}
     <div class="sheet-head"><h2 id="about-title" class="tab folder-tab">About</h2></div>
     <div class="sheet-body">
       <p class="lead">I photograph the moment you didn't know you'd want to keep.</p>
-      <p class="about-note">A small archive of animals, quiet corners, old stone and printed things — made in and around Tetuan, Morocco, and collected here folder by folder.</p>
+      <p class="about-note">a small archive of things I saw around me, collected here folder by folder</p>
       <p class="contact"><a class="email" href="https://www.instagram.com/ddu1a/" target="_blank" rel="noopener">instagram.com/ddu1a ↗</a></p>
     </div>
   </section>
@@ -682,27 +663,6 @@ categories.forEach(cat => {
   }
 });
 
-/* Flow / contact-sheet view, saved between visits. */
-(function () {
-  let sheet = false;
-  try { sheet = localStorage.getItem("view") === "sheet"; } catch (e) {}
-  const buttons = [...document.querySelectorAll(".view-toggle")];
-  const grids = [...document.querySelectorAll(".grid")];
-  function apply(on) {
-    sheet = on;
-    grids.forEach(g => g.classList.toggle("is-sheet", on));
-    buttons.forEach(b => {
-      b.setAttribute("aria-pressed", String(on));
-      b.textContent = on ? "Masonry" : "Contact sheet";
-    });
-  }
-  apply(sheet);
-  buttons.forEach(b => b.addEventListener("click", () => {
-    apply(!sheet);
-    try { localStorage.setItem("view", sheet ? "sheet" : "flow"); } catch (e) {}
-  }));
-})();
-
 /* ── Build the gallery ──────────────────────────────────────────────── */
 const viewer = $("viewer");
 const stage = $("stage");
@@ -713,14 +673,6 @@ const viewerNote = $("viewerNote");
 const originalLink = $("original");
 const prevBtn = $("prev");
 const nextBtn = $("next");
-
-const countEl = $("count");
-if (countEl) {
-  const n = items.length;
-  countEl.textContent = n
-    ? "✦ " + String(n).padStart(2, "0") + (n === 1 ? " photograph" : " photographs")
-    : "✦ No photographs yet";
-}
 
 let globalIndex = 0;
 categories.forEach(cat => {
