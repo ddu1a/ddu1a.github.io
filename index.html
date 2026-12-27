@@ -76,12 +76,20 @@ img{display:block;}
 .ground{position:absolute;left:0;right:0;bottom:0;height:34px;border-top:var(--px) solid var(--ink);
   background:repeating-linear-gradient(90deg,var(--mid) 0 16px,var(--bg) 16px 32px);animation:roll .8s steps(4) infinite;}
 @keyframes roll{to{background-position:-32px 0;}}
-.cat{position:absolute;left:0;bottom:34px;width:96px;height:72px;fill:var(--ink);animation:walk 12s linear infinite;}
-.cat .f2{opacity:0;animation:blink .4s steps(1) infinite;}
+.luna{position:absolute;right:max(16px,6vw);bottom:34px;animation:stroll 6s linear backwards;}
+@keyframes stroll{from{transform:translateX(-100vw);}}
+.cat{display:block;width:96px;height:84px;fill:var(--ink);}
+.cat.walking{height:72px;}
 .cat .f1{animation:blink .4s steps(1) infinite -.2s;}
-.cat .f2{opacity:1;}
-@keyframes walk{from{transform:translateX(-100px);}to{transform:translateX(100vw);}}
-
+.cat .f2{animation:blink .4s steps(1) infinite;}
+.sitting .f1{animation:blink 1.2s steps(1) infinite -.6s;}
+.sitting .f2{animation-duration:1.2s;}
+.sitting,.says,.luna.sat .walking{display:none;}
+.luna.sat .sitting,.luna.sat .says{display:block;}
+.says{position:absolute;right:40px;bottom:100%;margin-bottom:14px;white-space:nowrap;padding:6px 14px;border:3px solid var(--ink);background:var(--bg);box-shadow:4px 4px 0 var(--mid);animation:say .4s steps(4) .2s backwards;}
+.says::after{content:"";position:absolute;right:14px;top:100%;margin-top:3px;width:14px;height:10px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);}
+@media (prefers-reduced-motion:reduce){.luna .walking{display:none;}.luna .sitting,.luna .says{display:block;}}
+@keyframes say{from{opacity:0;transform:translateY(10px) scale(.7);}}
 /* screen wipe */
 .wipe{position:fixed;inset:0;z-index:80;pointer-events:none;display:flex;flex-direction:column;}
 .wipe i{flex:1;background:var(--ink);transform:scaleX(0);transform-origin:left;}
@@ -151,7 +159,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 #viewer.is-error .viewer-original{display:none;}
 .viewer-note{position:absolute;pointer-events:none;text-align:center;padding:20px;}
 @media (max-width:560px){body{font-size:19px;}.hud span{display:none;}.tab.folder-tab,.tabs .off{font-size:19px;padding:2px 8px;}.tab-count{display:none;}.menu .tab-count{display:inline;}#caption{visibility:hidden;}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}.reveal .tile{opacity:1;}.cat,.cloud{display:none;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}.reveal .tile{opacity:1;}.cloud{display:none;}}
 </style>
 </head>
 <body id="top">
@@ -163,7 +171,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   <p class="title" aria-label="Archive"><span style="--i:0">A</span><span style="--i:1">r</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">i</span><span style="--i:5">v</span><span style="--i:6">e</span></p>
   <p class="sub">Photographs, designs and more</p>
   <button class="btn start" id="open" type="button"><span class="blink">Press start</span></button>
-  <svg class="cat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg>
+  <div class="luna"><p class="says">hey, I'm Luna</p><svg class="cat walking" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg><svg class="cat sitting" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"></svg></div>
   <div class="ground" aria-hidden="true"></div>
 </div>
 
@@ -593,12 +601,27 @@ viewer.addEventListener("pointerup", e => {
 });
 viewer.addEventListener("pointercancel", () => { press = null; });
 
-/* ── Walking cat sprite (two frames) ────────────────────────────────── */
+/* ── Luna walks across, then sits and says hello ────────────────────── */
 (function () {
-  const body = ["................","..........#...#.","..........##.##.",".#........#####.","#.........#.#.#.","#.........#####.",".#.......####...",".###########....","..##########....","..##########...."];
+  const dot = (x, y) => "M" + x + " " + y + "h1v1h-1z";
+  const grid = (rows, top) => rows.map((row, y) => [...row].map((c, x) => c === "#" ? dot(x, y + top) : "").join("")).join("");
+  const path = (d, name) => '<path' + (name ? ' class="' + name + '"' : "") + ' d="' + d + '"/>';
+
+  const walkBody = ["................","..........#...#.","..........##.##.",".#........#####.","#.........#.#.#.","#.........#####.",".#.......####...",".###########....","..##########....","..##########...."];
   const legs = [["..#.#....#.#....",".#...#..#...#..."], ["...##.....##....","...##.....##...."]];
-  const path = rows => rows.map((row, y) => [...row].map((c, x) => c === "#" ? "M" + x + " " + y + "h1v1h-1z" : "").join("")).join("");
-  document.querySelector(".cat").innerHTML = legs.map((l, i) => '<path class="f' + (i + 1) + '" d="' + path(body.concat(l)) + '"/>').join("");
+  document.querySelector(".walking").innerHTML = path(grid(walkBody, 0)) + legs.map((l, i) => path(grid(l, 10), "f" + (i + 1))).join("");
+
+  const sitBody = ["..#.....#.......","..##...##.......","..#######.......","..#.###.#.......","..#######.......","...##.##........","....###.........","...#####........","..#######.......",".########.......",".#########......",".#########......",".##.###.##......",".##.###.##......"];
+  // Two tail positions, drawn over the right side of the body.
+  const tails = [{ 7: [13], 8: [13], 9: [12], 10: [12], 11: [11], 12: [10, 11] }, { 9: [14], 10: [13, 14], 11: [12], 12: [10, 11] }];
+  const tail = t => Object.entries(t).map(([y, xs]) => xs.map(x => dot(x, y)).join("")).join("");
+  document.querySelector(".sitting").innerHTML = path(grid(sitBody, 0)) + tails.map((t, i) => path(tail(t), "f" + (i + 1))).join("");
+
+  // She sits once the walk ends, and starts over each time the title screen reopens.
+  const luna = document.querySelector(".luna");
+  const stroll = state => e => { if (e.animationName === "stroll") luna.classList.toggle("sat", state); };
+  luna.addEventListener("animationstart", stroll(false));
+  luna.addEventListener("animationend", stroll(true));
 })();
 
 /* ── Screen wipe ────────────────────────────────────────────────────── */
