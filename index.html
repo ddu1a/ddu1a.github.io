@@ -61,11 +61,20 @@ img{display:block;}
 .tab::after{left:100%;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32' preserveAspectRatio='none'%3E%3Cpath d='M0 0C9 0 11 3 13 14C15 26 14 32 20 32H0Z'/%3E%3C/svg%3E");}
 
 /* ── Cover ── */
-#cover{display:none;position:fixed;inset:0;z-index:50;overflow:hidden;background:#080808;transition:opacity .45s ease;}
+#cover{display:none;position:fixed;inset:0;z-index:50;place-items:center;overflow:hidden;background:var(--deep);transition:opacity .45s ease;}
 .has-cover #cover{display:grid;}
-.blur{position:absolute;inset:0;transition:opacity .6s ease;pointer-events:none;}
+.blur{position:absolute;inset:-20%;transition:opacity .6s ease;
+  background:
+    radial-gradient(ellipse 34% 46% at 20% 22%,#fff2ba 0,transparent 100%),
+    radial-gradient(ellipse 38% 30% at 84% 46%,#fff2ba 0,transparent 100%),
+    radial-gradient(ellipse 40% 26% at 62% 60%,#87976f 0,transparent 100%),
+    var(--deep);
+  filter:blur(30px);animation:drift 9s ease-in-out infinite alternate;}
+@keyframes drift{to{transform:translate(3%,-2%) scale(1.05);}}
+/* Scattered drifting pictures around the folder */
+.cover-pics{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease;}
 .cover-tile{position:absolute;aspect-ratio:3/4;background:var(--img) center/cover;border-radius:2px;
-  opacity:.2;filter:blur(1px);animation:cover-float 12s ease-in-out infinite alternate;}
+  opacity:.28;filter:blur(1px);animation:cover-float 12s ease-in-out infinite alternate;}
 .cover-tile:nth-child(1){left:-4%;top:4%;width:15vw;--rot:-7deg;animation-duration:11s;}
 .cover-tile:nth-child(2){left:14%;top:-7%;width:13vw;--rot:4deg;animation-duration:14s;animation-delay:-3s;}
 .cover-tile:nth-child(3){right:-3%;top:5%;width:16vw;--rot:6deg;animation-duration:13s;animation-delay:-6s;}
@@ -79,10 +88,15 @@ img{display:block;}
 .cover-tile:nth-child(11){left:65%;top:-6%;width:11vw;--rot:8deg;animation-duration:13s;animation-delay:-10s;}
 .cover-tile:nth-child(12){left:2%;top:61%;width:11vw;--rot:-4deg;animation-duration:16s;animation-delay:-6s;}
 @keyframes cover-float{to{transform:translate3d(1.6vw,-1.4vh,0) rotate(calc(var(--rot) + 2deg));}}
-.cover-folder{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;color:var(--mint);text-align:center;
-  background:none;filter:none;cursor:pointer;}
-.cover-folder:hover{transform:none;}
-.cover-face{position:absolute;inset:0;display:grid;place-items:center;padding:0;}
+@media (prefers-reduced-motion:reduce){.cover-tile{animation:none;}}
+.cover-folder{position:relative;width:min(78vw,400px);aspect-ratio:10/7;color:var(--mint);text-align:left;
+  filter:drop-shadow(0 22px 30px rgba(4,24,44,.45));transition:transform .75s var(--ease);}
+.cover-folder:hover{transform:translateY(-6px);}
+.cover-tabs{position:absolute;left:0;bottom:calc(100% - 1px);display:flex;gap:6px;}
+.cover-tabs .tab{height:22px;font-size:9px;margin:0 14px;padding:0 20px;color:var(--mint);--c:var(--deep);}
+.cover-tabs .tab+.tab{--c:var(--sage);color:var(--deep);}
+.cover-tabs .tab::before,.cover-tabs .tab::after{width:14px;height:22px;}
+.cover-face{position:absolute;inset:0;background:var(--deep);display:flex;flex-direction:column;justify-content:space-between;padding:8% 9%;}
 .cover-face>*{transition:opacity .25s ease;}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
 .flower{width:1em;height:1em;flex:none;fill:currentColor;}
@@ -90,12 +104,13 @@ img{display:block;}
 .word{display:block;font-weight:400;line-height:1;letter-spacing:-.025em;}
 .word em{font-style:italic;font-weight:300;}
 .cover-face .flower{font-size:30px;}
-.cover-face .word{font-size:clamp(3.2rem,10.5vw,9rem);}
-.cover-hint{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,242,186,.45);pointer-events:none;}
-#cover.is-opening .cover-face>*,#cover.is-opening .cover-hint{opacity:0;transform:scale(1.05);}
-#cover.is-opening .blur{opacity:0;}
+.cover-face .word{font-size:clamp(2.4rem,11vw,3.6rem);}
+.pointer{position:absolute;right:6%;bottom:8%;width:18px;height:24px;image-rendering:pixelated;animation:tap 1.6s ease-in-out infinite;}
+@keyframes tap{50%{transform:translate(-7px,-7px);}}
+.cover-hint{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;}
+#cover.is-opening .cover-face>*,#cover.is-opening .cover-tabs,#cover.is-opening .cover-hint{opacity:0;}
+#cover.is-opening .blur,#cover.is-opening .cover-pics{opacity:0;}
 #cover.is-gone{opacity:0;pointer-events:none;}
-@media (prefers-reduced-motion:reduce){.cover-tile{animation:none;}}
 
 /* ── Index ── */
 .index{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:var(--bar);}
@@ -461,21 +476,12 @@ html.light{background:#fff2ba;}
 .light .word{color:#0f3c65;
   text-shadow:-.008em -.008em 0 #fffdf0, .012em .012em 0 #d9c98a, .024em .03em .02em rgba(15,60,101,.18);}
 
-/* ── Cosmos-style opening ── */
-#cover .cover-folder{filter:none;}
-#cover .cover-face{background:none;border:0;border-radius:0;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none;}
-#cover .cover-face .word{font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.045em;
-  color:#fffdf0;text-shadow:none;text-transform:none;}
-#cover .cover-tile{opacity:.2;}
-.light #cover{background:#fff2ba;}
-.light #cover .cover-face .word{color:#0f3c65;}
-.light #cover .cover-hint{color:rgba(15,60,101,.5);}
 </style>
 </head>
 <body id="top">
 <div id="cover" role="dialog" aria-modal="true" aria-label="Open the archive">
-  <div class="blur" aria-hidden="true">
+  <div class="blur" aria-hidden="true"></div>
+  <div class="cover-pics" aria-hidden="true">
     <span class="cover-tile" style="--img:url('thumbs/nature-8_-_Copy.jpg')"></span>
     <span class="cover-tile" style="--img:url('thumbs/streets-IMG_7760.jpg')"></span>
     <span class="cover-tile" style="--img:url('thumbs/architecture-IMG_9629_-_Copy.jpg')"></span>
@@ -490,9 +496,14 @@ html.light{background:#fff2ba;}
     <span class="cover-tile" style="--img:url('thumbs/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.jpg')"></span>
   </div>
   <button class="cover-folder" id="open" type="button" aria-label="Open the archive">
-    <span class="cover-face" aria-hidden="true"><span class="word">Archive</span></span>
+    <span class="cover-tabs" aria-hidden="true"><span class="tab" style="width:56px"></span></span>
+    <span class="cover-face" aria-hidden="true">
+      <span class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg><span class="kicker">Photographs<br>Designs<br>and more</span></span>
+      <span class="word">Archive</span>
+    </span>
+    <svg class="pointer" viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-4v1h1v2h1v2h-1v1h-2v-1h-1v-2h-1v-1h-1v1h-1v1h-1z"/><path fill="#fffef9" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-4v2h1v2h1v1h-1v-1h-1v-2h-1v-1h-1v1h-1v1h-1z"/></svg>
   </button>
-  <p class="cover-hint" aria-hidden="true">Click to enter</p>
+  <p class="cover-hint" aria-hidden="true">Click the folder</p>
 </div>
 
 <div id="page">
@@ -923,9 +934,11 @@ viewer.addEventListener("pointercancel", () => { press = null; });
   const open = () => {
     if (cover.classList.contains("is-opening")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
+    const r = btn.getBoundingClientRect();
+    btn.style.transform = "scale(" + Math.max(innerWidth / r.width, innerHeight / r.height) * 1.1 + ")";
     cover.classList.add("is-opening");
-    setTimeout(() => cover.classList.add("is-gone"), 450);
-    setTimeout(done, 950);
+    setTimeout(() => cover.classList.add("is-gone"), 650);
+    setTimeout(done, 1100);
   };
   btn.addEventListener("click", open);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("has-cover")) done(); });
