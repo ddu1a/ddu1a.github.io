@@ -69,25 +69,28 @@ img{display:block;}
     radial-gradient(ellipse 38% 30% at 84% 46%,#fff2ba 0,transparent 100%),
     radial-gradient(ellipse 40% 26% at 62% 60%,#87976f 0,transparent 100%),
     var(--deep);
-  filter:blur(30px);animation:drift 9s ease-in-out infinite alternate;}
-@keyframes drift{to{transform:translate(3%,-2%) scale(1.05);}}
+  filter:blur(30px);animation:drift 7s ease-in-out infinite alternate;}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.06);}}
 /* Scattered drifting pictures around the folder */
 .cover-pics{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease;}
 .cover-tile{position:absolute;aspect-ratio:3/4;background:var(--img) center/cover;border-radius:2px;
-  opacity:.28;filter:blur(1px);animation:cover-float 12s ease-in-out infinite alternate;}
-.cover-tile:nth-child(1){left:-4%;top:4%;width:15vw;--rot:-7deg;animation-duration:11s;}
-.cover-tile:nth-child(2){left:14%;top:-7%;width:13vw;--rot:4deg;animation-duration:14s;animation-delay:-3s;}
-.cover-tile:nth-child(3){right:-3%;top:5%;width:16vw;--rot:6deg;animation-duration:13s;animation-delay:-6s;}
-.cover-tile:nth-child(4){right:7%;top:22%;width:11vw;--rot:-5deg;animation-duration:15s;animation-delay:-2s;}
-.cover-tile:nth-child(5){left:-6%;top:33%;width:14vw;--rot:5deg;animation-duration:12s;animation-delay:-5s;}
-.cover-tile:nth-child(6){right:-5%;top:46%;width:15vw;--rot:-4deg;animation-duration:16s;animation-delay:-8s;}
-.cover-tile:nth-child(7){left:5%;bottom:-6%;width:16vw;--rot:3deg;animation-duration:13s;animation-delay:-4s;}
-.cover-tile:nth-child(8){left:23%;bottom:3%;width:11vw;--rot:-8deg;animation-duration:15s;animation-delay:-9s;}
-.cover-tile:nth-child(9){right:4%;bottom:-5%;width:15vw;--rot:7deg;animation-duration:11s;animation-delay:-7s;}
-.cover-tile:nth-child(10){right:25%;bottom:1%;width:12vw;--rot:-3deg;animation-duration:14s;animation-delay:-1s;}
-.cover-tile:nth-child(11){left:65%;top:-6%;width:11vw;--rot:8deg;animation-duration:13s;animation-delay:-10s;}
-.cover-tile:nth-child(12){left:2%;top:61%;width:11vw;--rot:-4deg;animation-duration:16s;animation-delay:-6s;}
-@keyframes cover-float{to{transform:translate3d(1.6vw,-1.4vh,0) rotate(calc(var(--rot) + 2deg));}}
+  opacity:.28;filter:blur(1px);transform:rotate(var(--rot));
+  animation:cover-float var(--dur,9s) ease-in-out infinite alternate;animation-delay:var(--delay,0s);}
+.cover-tile:nth-child(1){left:-4%;top:4%;width:15vw;--rot:-7deg;--dx:3.5vw;--dy:-3vh;--dr:4deg;--dur:8s;--delay:-1s;}
+.cover-tile:nth-child(2){left:14%;top:-7%;width:13vw;--rot:4deg;--dx:-3vw;--dy:3.5vh;--dr:-5deg;--dur:10s;--delay:-4s;}
+.cover-tile:nth-child(3){right:-3%;top:5%;width:16vw;--rot:6deg;--dx:-4vw;--dy:-2.5vh;--dr:3deg;--dur:9s;--delay:-6s;}
+.cover-tile:nth-child(4){right:7%;top:22%;width:11vw;--rot:-5deg;--dx:3vw;--dy:3vh;--dr:-4deg;--dur:11s;--delay:-2s;}
+.cover-tile:nth-child(5){left:-6%;top:33%;width:14vw;--rot:5deg;--dx:4vw;--dy:2.5vh;--dr:5deg;--dur:8.5s;--delay:-5s;}
+.cover-tile:nth-child(6){right:-5%;top:46%;width:15vw;--rot:-4deg;--dx:-3.5vw;--dy:-3vh;--dr:-3deg;--dur:10.5s;--delay:-8s;}
+.cover-tile:nth-child(7){left:5%;bottom:-6%;width:16vw;--rot:3deg;--dx:3vw;--dy:-3.5vh;--dr:4deg;--dur:9.5s;--delay:-4s;}
+.cover-tile:nth-child(8){left:23%;bottom:3%;width:11vw;--rot:-8deg;--dx:-2.5vw;--dy:3vh;--dr:-5deg;--dur:11s;--delay:-9s;}
+.cover-tile:nth-child(9){right:4%;bottom:-5%;width:15vw;--rot:7deg;--dx:-4vw;--dy:3vh;--dr:3deg;--dur:8s;--delay:-7s;}
+.cover-tile:nth-child(10){right:25%;bottom:1%;width:12vw;--rot:-3deg;--dx:3vw;--dy:-2.5vh;--dr:4deg;--dur:10s;--delay:-1s;}
+.cover-tile:nth-child(11){left:65%;top:-6%;width:11vw;--rot:8deg;--dx:-3vw;--dy:3vh;--dr:-4deg;--dur:9s;--delay:-5s;}
+.cover-tile:nth-child(12){left:2%;top:61%;width:11vw;--rot:-4deg;--dx:3.5vw;--dy:3vh;--dr:5deg;--dur:10.5s;--delay:-6s;}
+@keyframes cover-float{
+  from{transform:translate3d(0,0,0) rotate(var(--rot));}
+  to{transform:translate3d(var(--dx,3vw),var(--dy,-3vh),0) rotate(calc(var(--rot) + var(--dr,4deg)));}}
 @media (prefers-reduced-motion:reduce){.cover-tile{animation:none;}}
 .cover-folder{position:relative;width:min(78vw,400px);aspect-ratio:10/7;color:var(--mint);text-align:left;
   filter:drop-shadow(0 22px 30px rgba(4,24,44,.45));transition:transform .75s var(--ease);}
