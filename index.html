@@ -409,6 +409,72 @@ html.light{background:#fff2ba;}
 .light .tile{box-shadow:4px 4px 0 #0f3c65;}
 .light .tile:hover:not(:disabled){box-shadow:6px 6px 0 #0f3c65;}
 .light .tile:focus-visible{outline-color:#0f3c65;}
+
+/* ── Polish: hero symbols, index counts, view toggle, contact sheet ── */
+.about-note{max-width:34em;font-size:clamp(14px,1.5vw,17px);line-height:1.6;opacity:.82;text-wrap:pretty;}
+.hero-meta span:last-child{text-align:right;}
+.title-field{position:relative;display:inline-block;max-width:100%;}
+.hero-spark{
+  position:absolute;color:var(--mint);font-size:clamp(14px,1.8vw,22px);
+  line-height:1;pointer-events:none;user-select:none;opacity:.85;text-shadow:none;
+}
+.hero-spark.muted{color:var(--sage);}
+.hero-spark.s1 {top:6%;left:1%;animation:twinkle 3.4s ease-in-out infinite;}
+.hero-spark.s2 {top:12%;right:1%;font-size:clamp(11px,1.3vw,16px);animation:twinkle 4.2s ease-in-out infinite .6s;}
+.hero-spark.s3 {bottom:18%;left:0%;animation:twinkle 5s ease-in-out infinite 1.2s;}
+.hero-spark.s4 {bottom:22%;right:0%;font-size:clamp(12px,1.5vw,18px);animation:twinkle 3.8s ease-in-out infinite .3s;}
+.hero-spark.s5 {top:46%;left:0%;font-size:12px;}
+.hero-spark.s6 {top:2%;left:26%;font-size:clamp(9px,1vw,13px);animation:twinkle 4.6s ease-in-out infinite 1.5s;}
+.hero-spark.s7 {top:0%;right:28%;font-size:clamp(10px,1.1vw,14px);animation:twinkle 5.2s ease-in-out infinite .9s;}
+.hero-spark.s8 {bottom:6%;left:30%;font-size:clamp(10px,1.2vw,15px);animation:twinkle 4.1s ease-in-out infinite 2s;}
+.hero-spark.s9 {bottom:4%;right:24%;font-size:clamp(9px,1vw,13px);animation:twinkle 4.8s ease-in-out infinite .4s;}
+.hero-spark.s10{top:34%;right:1%;font-size:clamp(11px,1.3vw,16px);animation:twinkle 3.9s ease-in-out infinite 1.8s;}
+.hero-spark.s11{bottom:34%;right:0%;font-size:11px;}
+.hero-spark.s12{top:28%;left:3%;font-size:clamp(9px,1vw,12px);}
+.hero-spark.s13{bottom:10%;right:9%;font-size:clamp(9px,1vw,13px);animation:twinkle 4.4s ease-in-out infinite 1.1s;}
+.hero-spark.s14{top:4%;right:16%;font-size:clamp(10px,1.2vw,15px);animation:twinkle 5.4s ease-in-out infinite .2s;}
+.hero-spark.s15{bottom:2%;left:18%;font-size:clamp(9px,1vw,12px);}
+.hero-spark.s16{top:20%;left:13%;font-size:clamp(8px,.9vw,11px);}
+.hero-spark.s17{bottom:28%;right:13%;font-size:clamp(8px,.9vw,11px);animation:twinkle 4.9s ease-in-out infinite 2.2s;}
+@keyframes twinkle{50%{opacity:.3;transform:rotate(20deg) scale(.85);}}
+@media (max-width:640px){
+  .hero-spark.s3,.hero-spark.s5,.hero-spark.s7,.hero-spark.s9,
+  .hero-spark.s11,.hero-spark.s13,.hero-spark.s16{display:none;}
+}
+@media (prefers-reduced-motion:reduce){.hero-spark{animation:none!important;}}
+
+/* Index folder counts */
+.stack .tab-count{margin-left:.4em;font-size:.85em;opacity:.6;font-variant-numeric:tabular-nums;letter-spacing:.06em;}
+
+/* Contact-sheet view toggle in the sticky sheet header */
+.sheet-head{justify-content:space-between;padding-right:var(--pad);}
+.view-toggle{flex:none;align-self:center;margin-left:12px;padding:5px 12px;border:1px solid rgba(255,242,186,.5);border-radius:99px;
+  color:#fff2ba;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  transition:background-color .2s ease,color .2s ease;}
+.view-toggle:hover,.view-toggle:focus-visible{background:rgba(255,242,186,.25);}
+.light .view-toggle{color:#0f3c65;border-color:rgba(15,60,101,.45);}
+.light .view-toggle:hover,.light .view-toggle:focus-visible{background:rgba(15,60,101,.12);}
+.grid.is-sheet{columns:auto;column-gap:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:calc(var(--gap) + 8px);counter-reset:frame;}
+.grid.is-sheet .tile{aspect-ratio:1;margin-bottom:0;break-inside:auto;counter-increment:frame;}
+.grid.is-sheet .tile img{height:100%;object-fit:cover;}
+.grid.is-sheet .tile::after{content:counter(frame,decimal-leading-zero);position:absolute;top:8px;left:8px;z-index:1;
+  padding:2px 6px;background:rgba(15,60,101,.78);color:#fff2ba;font-size:10px;font-weight:700;letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;pointer-events:none;}
+.light .grid.is-sheet .tile::after{background:rgba(255,242,186,.86);color:#0f3c65;}
+
+/* Loose-print hover tilt */
+.tile:nth-child(even):hover img{transform:scale(1.035) rotate(.6deg);}
+.tile:nth-child(odd):hover img{transform:scale(1.035) rotate(-.6deg);}
+
+/* Lightbox: link to the full-resolution original */
+.viewer-actions{justify-self:end;display:flex;align-items:center;gap:4px;}
+.viewer-original{padding:6px 10px;border:1px solid rgba(255,242,186,.28);border-radius:99px;font-size:10px;letter-spacing:.08em;white-space:nowrap;transition:background-color .2s ease;}
+.viewer-original:hover,.viewer-original:focus-visible{background:rgba(255,255,255,.14);color:#fff;}
+#viewer.is-error .viewer-original{display:none;}
+
+/* Light mode: high-contrast hero word */
+.light .word{color:#0f3c65;
+  text-shadow:-.008em -.008em 0 #fffdf0, .012em .012em 0 #d9c98a, .024em .03em .02em rgba(15,60,101,.18);}
 </style>
 </head>
 <body id="top">
@@ -418,7 +484,7 @@ html.light{background:#fff2ba;}
     <span class="cover-tabs" aria-hidden="true"><span class="tab" style="width:56px"></span></span>
     <span class="cover-face" aria-hidden="true">
       <span class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg><span class="kicker">Photographs<br>Designs<br>and more</span></span>
-      <span class="word">Archive</span>
+      <span class="word">duaa</span>
     </span>
     <svg class="pointer" viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-4v1h1v2h1v2h-1v1h-2v-1h-1v-2h-1v-1h-1v1h-1v1h-1z"/><path fill="#fffef9" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-4v2h1v2h1v1h-1v-1h-1v-2h-1v-1h-1v1h-1v1h-1z"/></svg>
   </button>
@@ -438,27 +504,27 @@ html.light{background:#fff2ba;}
 <li><a class="sage" style="--x:min(40%, calc(100% - 190px))" href="#designs"><span class="tab">Designs</span></a></li>
     </ul>
     <div class="hero">
-      <div class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg><p class="kicker">Photographs<br>Designs<br>and more</p></div>
-      <h1 class="word" id="work-title" aria-label="Archive">Archive</h1>
-      <p class="hero-meta"><span>duaa · Tetuan, Morocco</span></p>
+      <div class="row"><svg class="flower" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM3 8h7v1h-7zM2 9h4v1h-4zM7 9h4v1h-4zM2 10h3v1h-3zM8 10h3v1h-3zM1 11h2v1h-2zM10 11h2v1h-2zM1 12h1v1h-1zM11 12h1v1h-1z"/></svg><p class="kicker">Selected work<br>from Tetuan</p></div>
+      <h1 class="word" id="work-title" aria-label="Archive"><span class="title-field">Archive<span class="hero-spark s1">✦</span><span class="hero-spark s2">✧</span><span class="hero-spark s3 muted">＋</span><span class="hero-spark s4">✳</span><span class="hero-spark s5 muted">◌</span><span class="hero-spark s6">✴</span><span class="hero-spark s7 muted">✶</span><span class="hero-spark s8">⊹</span><span class="hero-spark s9 muted">✧</span><span class="hero-spark s10">＋</span><span class="hero-spark s11 muted">◇</span><span class="hero-spark s12 muted">˚</span><span class="hero-spark s13">✦</span><span class="hero-spark s14">☆</span><span class="hero-spark s15 muted">◌</span><span class="hero-spark s16">·</span><span class="hero-spark s17">✳</span></span></h1>
+      <p class="hero-meta"><span>duaa · Tetuan, Morocco</span><span id="count"></span></p>
     </div>
   </section>
 
   <section id="work" aria-label="Selected work">
     <div class="folder" id="nature">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><h2 class="tab folder-tab">Nature</h2><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><h2 class="tab folder-tab">Nature</h2><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
       <div class="sheet-body"><div class="grid" id="grid-nature"></div></div>
     </div>
     <div class="folder" id="streets">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><h2 class="tab folder-tab">Streets</h2><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><h2 class="tab folder-tab">Streets</h2><a class="tab off" href="#architecture">Architecture</a><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
       <div class="sheet-body"><div class="grid" id="grid-streets"></div></div>
     </div>
     <div class="folder" id="architecture">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><h2 class="tab folder-tab">Architecture</h2><a class="tab off" href="#designs">Designs</a></nav></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><h2 class="tab folder-tab">Architecture</h2><a class="tab off" href="#designs">Designs</a></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
       <div class="sheet-body"><div class="grid" id="grid-architecture"></div></div>
     </div>
     <div class="folder" id="designs">
-      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><h2 class="tab folder-tab">Designs</h2></nav></div>
+      <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><h2 class="tab folder-tab">Designs</h2></nav><button class="view-toggle" type="button" aria-pressed="false">Contact sheet</button></div>
       <div class="sheet-body"><div class="grid" id="grid-designs"></div></div>
     </div>
     <noscript>
@@ -470,6 +536,7 @@ html.light{background:#fff2ba;}
     <div class="sheet-head"><h2 id="about-title" class="tab folder-tab">About</h2></div>
     <div class="sheet-body">
       <p class="lead">I photograph the moment you didn't know you'd want to keep.</p>
+      <p class="about-note">A small archive of animals, quiet corners, old stone and printed things — made in and around Tetuan, Morocco, and collected here folder by folder.</p>
       <p class="contact"><a class="email" href="https://www.instagram.com/ddu1a/" target="_blank" rel="noopener">instagram.com/ddu1a ↗</a></p>
     </div>
   </section>
@@ -485,7 +552,7 @@ html.light{background:#fff2ba;}
   <div class="viewer-bar">
     <span id="counter" aria-live="polite" aria-atomic="true"></span>
     <span id="caption"></span>
-    <button id="close" type="button" aria-label="Close viewer" title="Close (Esc)">×</button>
+    <span class="viewer-actions"><a id="original" class="viewer-original" href="#" target="_blank" rel="noopener" title="Open the full-resolution photo in a new tab">Original ↗</a><button id="close" type="button" aria-label="Close viewer" title="Close (Esc)">×</button></span>
   </div>
   <div class="viewer-stage" id="stage">
     <button id="prev" class="viewer-nav" type="button" aria-label="Previous photo" title="Previous (←)">←</button>
@@ -595,16 +662,46 @@ categories.forEach(cat => {
   });
 });
 
-/* Show the photo count on each folder tab. */
+/* Show the photo count on each folder tab and each index stack link. */
 categories.forEach(cat => {
+  const countText = String(cat.photos.length).padStart(2, "0");
   const folder = $(cat.id);
   const tab = folder && folder.querySelector(".folder-tab");
-  if (!tab || tab.querySelector(".tab-count")) return;
-  const count = document.createElement("span");
-  count.className = "tab-count";
-  count.textContent = String(cat.photos.length).padStart(2, "0");
-  tab.append(count);
+  if (tab && !tab.querySelector(".tab-count")) {
+    const count = document.createElement("span");
+    count.className = "tab-count";
+    count.textContent = countText;
+    tab.append(count);
+  }
+  const link = document.querySelector('.stack a[href="#' + cat.id + '"] .tab');
+  if (link && !link.querySelector(".tab-count")) {
+    const count = document.createElement("span");
+    count.className = "tab-count";
+    count.textContent = countText;
+    link.append(count);
+  }
 });
+
+/* Flow / contact-sheet view, saved between visits. */
+(function () {
+  let sheet = false;
+  try { sheet = localStorage.getItem("view") === "sheet"; } catch (e) {}
+  const buttons = [...document.querySelectorAll(".view-toggle")];
+  const grids = [...document.querySelectorAll(".grid")];
+  function apply(on) {
+    sheet = on;
+    grids.forEach(g => g.classList.toggle("is-sheet", on));
+    buttons.forEach(b => {
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Masonry" : "Contact sheet";
+    });
+  }
+  apply(sheet);
+  buttons.forEach(b => b.addEventListener("click", () => {
+    apply(!sheet);
+    try { localStorage.setItem("view", sheet ? "sheet" : "flow"); } catch (e) {}
+  }));
+})();
 
 /* ── Build the gallery ──────────────────────────────────────────────── */
 const viewer = $("viewer");
@@ -613,6 +710,7 @@ const big = $("big");
 const counter = $("counter");
 const caption = $("caption");
 const viewerNote = $("viewerNote");
+const originalLink = $("original");
 const prevBtn = $("prev");
 const nextBtn = $("next");
 
@@ -728,6 +826,7 @@ function show(index) {
   viewerNote.hidden = true;
   viewerNote.textContent = "";
   counter.textContent = (current + 1) + " / " + total;
+  if (originalLink) originalLink.href = item.src;
   const text = item.caption || (item.described ? item.alt : "");
   caption.textContent = text;
   caption.title = text;
