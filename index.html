@@ -180,11 +180,10 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 .cam b{position:absolute;left:-3px;bottom:100%;padding:1px 5px;background:var(--d);color:#fff;font:400 13px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;}
 .cam:hover,.cam:focus-visible{z-index:3;}
 @media (max-width:899px){
-  .index{gap:14px;padding:calc(var(--bar) + 8px) 14px 14px;}
-  .title{font-size:clamp(3.2rem,14vw,5rem);}
-  .menu{padding:8px 10px;}
-  .menu a{font-size:24px;padding:4px 10px;}
-  .hint{font-size:16px;}
+  .index{gap:18px;padding-bottom:20px;}
+  .index>.menu{margin-top:140px;}
+  .index>.hint{margin-bottom:150px;}
+  .cam:nth-child(n+5){display:none;}
   .cam b{font-size:11px;}
 }
 /* two theme colours, with a detector-style glitch */
@@ -197,6 +196,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 .cam.tear .pic img{clip-path:polygon(0 0,100% 0,100% 35%,88% 35%,88% 55%,100% 55%,100% 100%,0 100%,0 70%,14% 70%,14% 55%,0 55%);transform:translateX(5px);}
 .cam.lost{opacity:.15;}
 .cam.ghost{box-shadow:7px -4px 0 -3px var(--bg),7px -4px 0 0 var(--ink);}
+@media (max-width:560px){.viewer-actions{margin-left:auto;gap:18px;}}
 </style>
 </head>
 <body id="top">
@@ -294,83 +294,83 @@ const categories = [
     id: "nature",
     title: "1 — Nature",
     photos: [
-      { src: "8 - Copy.jpg", display: "display/nature-8_-_Copy.jpg", thumb: "thumbs/nature-8_-_Copy.webp", w: 2000, h: 1500, alt: "Yawning black and white cat", caption: "Yawning cat" },
-      { src: "9 - Copy.jpg", display: "display/nature-9_-_Copy.jpg", thumb: "thumbs/nature-9_-_Copy.webp", w: 1500, h: 2000, alt: "Portrait of a black and white cat", caption: "Cat portrait" },
-      { src: "10 - Copy.jpg", display: "display/nature-10_-_Copy.jpg", thumb: "thumbs/nature-10_-_Copy.webp", w: 2000, h: 1600, alt: "Pigeon taking flight from a post", caption: "Pigeon in flight" },
-      { src: "11 - Copy.jpg", display: "display/nature-11_-_Copy.jpg", thumb: "thumbs/nature-11_-_Copy.webp", w: 2000, h: 1500, alt: "Black and white cat in dark lighting", caption: "Cat in shadows" },
-      { src: "2 - Copy.jpg", display: "display/nature-2_-_Copy.jpg", thumb: "thumbs/nature-2_-_Copy.webp", w: 2000, h: 1500, alt: "Ducks swimming on water", caption: "Ducks on water" },
-      { src: "3 - Copy.jpg", display: "display/nature-3_-_Copy.jpg", thumb: "thumbs/nature-3_-_Copy.webp", w: 1500, h: 2000, alt: "Black and white crow portrait", caption: "Crow portrait" },
-      { src: "14 - Copy.jpg", display: "display/nature-14_-_Copy.jpg", thumb: "thumbs/nature-14_-_Copy.webp", w: 1499, h: 2000, alt: "Tree and street lamp silhouette at sunset", caption: "Golden hour silhouette" },
-      { src: "15 - Copy.jpg", display: "display/nature-15_-_Copy.jpg", thumb: "thumbs/nature-15_-_Copy.webp", w: 2000, h: 1499, alt: "Stormy clouds glowing with sunset light over mountains", caption: "Sunset clouds" },
-      { src: "16 - Copy.jpg", display: "display/nature-16_-_Copy.jpg", thumb: "thumbs/nature-16_-_Copy.webp", w: 1500, h: 2000, alt: "Black and white cat sniffing dry straw", caption: "Cat and straw" },
-      { src: "PB150582.jpg", display: "display/nature-PB150582.jpg", thumb: "thumbs/nature-PB150582.webp", w: 1948, h: 1020, alt: "Nature" },
-      { src: "P4030098.JPG", display: "display/nature-P4030098.jpg", thumb: "thumbs/nature-P4030098.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030038.JPG", display: "display/nature-P4030038.jpg", thumb: "thumbs/nature-P4030038.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030057.JPG", display: "display/nature-P4030057.jpg", thumb: "thumbs/nature-P4030057.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030073.JPG", display: "display/nature-P4030073.jpg", thumb: "thumbs/nature-P4030073.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030079.JPG", display: "display/nature-P4030079.jpg", thumb: "thumbs/nature-P4030079.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030083.JPG", display: "display/nature-P4030083.jpg", thumb: "thumbs/nature-P4030083.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "P4030086.JPG", display: "display/nature-P4030086.jpg", thumb: "thumbs/nature-P4030086.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "IMG_9850.JPG", display: "display/nature-IMG_9850.jpg", thumb: "thumbs/nature-IMG_9850.webp", w: 2592, h: 1944, alt: "Nature" },
-      { src: "IMG_9862.JPG", display: "display/nature-IMG_9862.jpg", thumb: "thumbs/nature-IMG_9862.webp", w: 2592, h: 1944, alt: "Nature" },
-      { src: "IMG_9805.JPG", display: "display/nature-IMG_9805.jpg", thumb: "thumbs/nature-IMG_9805.webp", w: 1944, h: 2592, alt: "Nature" },
-      { src: "IMG_9788.JPG", display: "display/nature-IMG_9788.jpg", thumb: "thumbs/nature-IMG_9788.webp", w: 1944, h: 2592, alt: "Nature" }
+      { src: "../Desktop/images/8 - Copy.jpg", display: "display/nature-8_-_Copy.jpg", thumb: "thumbs/nature-8_-_Copy.webp", w: 2000, h: 1500, alt: "Yawning black and white cat", caption: "Yawning cat" },
+      { src: "../Desktop/images/9 - Copy.jpg", display: "display/nature-9_-_Copy.jpg", thumb: "thumbs/nature-9_-_Copy.webp", w: 1500, h: 2000, alt: "Portrait of a black and white cat", caption: "Cat portrait" },
+      { src: "../Desktop/images/10 - Copy.jpg", display: "display/nature-10_-_Copy.jpg", thumb: "thumbs/nature-10_-_Copy.webp", w: 2000, h: 1600, alt: "Pigeon taking flight from a post", caption: "Pigeon in flight" },
+      { src: "../Desktop/images/11 - Copy.jpg", display: "display/nature-11_-_Copy.jpg", thumb: "thumbs/nature-11_-_Copy.webp", w: 2000, h: 1500, alt: "Black and white cat in dark lighting", caption: "Cat in shadows" },
+      { src: "../Desktop/images/2 - Copy.jpg", display: "display/nature-2_-_Copy.jpg", thumb: "thumbs/nature-2_-_Copy.webp", w: 2000, h: 1500, alt: "Ducks swimming on water", caption: "Ducks on water" },
+      { src: "../Desktop/images/3 - Copy.jpg", display: "display/nature-3_-_Copy.jpg", thumb: "thumbs/nature-3_-_Copy.webp", w: 1500, h: 2000, alt: "Black and white crow portrait", caption: "Crow portrait" },
+      { src: "../Desktop/images/14 - Copy.jpg", display: "display/nature-14_-_Copy.jpg", thumb: "thumbs/nature-14_-_Copy.webp", w: 1499, h: 2000, alt: "Tree and street lamp silhouette at sunset", caption: "Golden hour silhouette" },
+      { src: "../Desktop/images/15 - Copy.jpg", display: "display/nature-15_-_Copy.jpg", thumb: "thumbs/nature-15_-_Copy.webp", w: 2000, h: 1499, alt: "Stormy clouds glowing with sunset light over mountains", caption: "Sunset clouds" },
+      { src: "../Desktop/images/16 - Copy.jpg", display: "display/nature-16_-_Copy.jpg", thumb: "thumbs/nature-16_-_Copy.webp", w: 1500, h: 2000, alt: "Black and white cat sniffing dry straw", caption: "Cat and straw" },
+      { src: "../Desktop/images/PB150582.jpg", display: "display/nature-PB150582.jpg", thumb: "thumbs/nature-PB150582.webp", w: 1948, h: 1020, alt: "Nature" },
+      { src: "../Desktop/images/P4030098.JPG", display: "display/nature-P4030098.jpg", thumb: "thumbs/nature-P4030098.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030038.JPG", display: "display/nature-P4030038.jpg", thumb: "thumbs/nature-P4030038.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030057.JPG", display: "display/nature-P4030057.jpg", thumb: "thumbs/nature-P4030057.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030073.JPG", display: "display/nature-P4030073.jpg", thumb: "thumbs/nature-P4030073.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030079.JPG", display: "display/nature-P4030079.jpg", thumb: "thumbs/nature-P4030079.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030083.JPG", display: "display/nature-P4030083.jpg", thumb: "thumbs/nature-P4030083.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030086.JPG", display: "display/nature-P4030086.jpg", thumb: "thumbs/nature-P4030086.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/digi cam/100CANON/IMG_9850.JPG", display: "display/nature-IMG_9850.jpg", thumb: "thumbs/nature-IMG_9850.webp", w: 2592, h: 1944, alt: "Nature" },
+      { src: "../Desktop/digi cam/100CANON/IMG_9862.JPG", display: "display/nature-IMG_9862.jpg", thumb: "thumbs/nature-IMG_9862.webp", w: 2592, h: 1944, alt: "Nature" },
+      { src: "../Desktop/digi cam/100CANON/IMG_9805.JPG", display: "display/nature-IMG_9805.jpg", thumb: "thumbs/nature-IMG_9805.webp", w: 1944, h: 2592, alt: "Nature" },
+      { src: "../Desktop/digi cam/100CANON/IMG_9788.JPG", display: "display/nature-IMG_9788.jpg", thumb: "thumbs/nature-IMG_9788.webp", w: 1944, h: 2592, alt: "Nature" }
     ]
   },
   {
     id: "streets",
     title: "2 — Streets",
     photos: [
-      { src: "P4050106.jpeg", display: "display/streets-P4050106.jpg", thumb: "thumbs/streets-P4050106.webp", w: 4288, h: 3216, alt: "Streets" },
-      { src: "IMG_7760.jpg", display: "display/streets-IMG_7760.jpg", thumb: "thumbs/streets-IMG_7760.webp", w: 4032, h: 3024, alt: "Streets" },
-      { src: "IMG_7866.JPG", display: "display/streets-IMG_7866.jpg", thumb: "thumbs/streets-IMG_7866.webp", w: 2253, h: 3543, alt: "Streets" },
-      { src: "IMG_6959.jpg", display: "display/streets-IMG_6959.jpg", thumb: "thumbs/streets-IMG_6959.webp", w: 4032, h: 3024, alt: "Streets" },
-      { src: "IMG_6406.JPG", display: "display/streets-IMG_6406.jpg", thumb: "thumbs/streets-IMG_6406.webp", w: 3072, h: 2304, alt: "Streets" },
-      { src: "IMG_6437.JPG", display: "display/streets-IMG_6437.jpg", thumb: "thumbs/streets-IMG_6437.webp", w: 3072, h: 2304, alt: "Streets" },
-      { src: "IMG_9568 - Copy.JPG", display: "display/streets-IMG_9568_-_Copy.jpg", thumb: "thumbs/streets-IMG_9568_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "IMG_9117 - Copy.JPG", display: "display/streets-IMG_9117_-_Copy.jpg", thumb: "thumbs/streets-IMG_9117_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "IMG_9128 - Copy.JPG", display: "display/streets-IMG_9128_-_Copy.jpg", thumb: "thumbs/streets-IMG_9128_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "IMG_9399.JPG", display: "display/streets-IMG_9399.jpg", thumb: "thumbs/streets-IMG_9399.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "IMG_9408 - Copy.JPG", display: "display/streets-IMG_9408_-_Copy.jpg", thumb: "thumbs/streets-IMG_9408_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "PC240652_1.jpg", display: "display/streets-PC240652_1.jpg", thumb: "thumbs/streets-PC240652_1.webp", w: 2000, h: 1500, alt: "Boats in a line on a calm sea at dusk", caption: "Boats at dusk" },
-      { src: "PC240644_1.jpg", display: "display/streets-PC240644_1.jpg", thumb: "thumbs/streets-PC240644_1.webp", w: 2000, h: 1500, alt: "Black cat in an arched stone niche at sunset", caption: "Cat in the arch" },
-      { src: "PC240625_1.jpg", display: "display/streets-PC240625_1.jpg", thumb: "thumbs/streets-PC240625_1.webp", w: 2000, h: 1500, alt: "Fishing boat on the sea under an orange sky", caption: "Fishing boat at sunset" }
+      { src: "../Desktop/images/P4050106.jpeg", display: "display/streets-P4050106.jpg", thumb: "thumbs/streets-P4050106.webp", w: 4288, h: 3216, alt: "Streets" },
+      { src: "../Desktop/images/IMG_7760.jpg", display: "display/streets-IMG_7760.jpg", thumb: "thumbs/streets-IMG_7760.webp", w: 4032, h: 3024, alt: "Streets" },
+      { src: "../Desktop/images/IMG_7866.JPG", display: "display/streets-IMG_7866.jpg", thumb: "thumbs/streets-IMG_7866.webp", w: 2253, h: 3543, alt: "Streets" },
+      { src: "../Desktop/images/IMG_6959.jpg", display: "display/streets-IMG_6959.jpg", thumb: "thumbs/streets-IMG_6959.webp", w: 4032, h: 3024, alt: "Streets" },
+      { src: "../Desktop/digi cam/IMG_6406.JPG", display: "display/streets-IMG_6406.jpg", thumb: "thumbs/streets-IMG_6406.webp", w: 3072, h: 2304, alt: "Streets" },
+      { src: "../Desktop/digi cam/IMG_6437.JPG", display: "display/streets-IMG_6437.jpg", thumb: "thumbs/streets-IMG_6437.webp", w: 3072, h: 2304, alt: "Streets" },
+      { src: "../Desktop/images/IMG_9568 - Copy.JPG", display: "display/streets-IMG_9568_-_Copy.jpg", thumb: "thumbs/streets-IMG_9568_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
+      { src: "../Desktop/images/IMG_9117 - Copy.JPG", display: "display/streets-IMG_9117_-_Copy.jpg", thumb: "thumbs/streets-IMG_9117_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
+      { src: "../Desktop/images/IMG_9128 - Copy.JPG", display: "display/streets-IMG_9128_-_Copy.jpg", thumb: "thumbs/streets-IMG_9128_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
+      { src: "../Desktop/digi cam/100CANON/IMG_9399.JPG", display: "display/streets-IMG_9399.jpg", thumb: "thumbs/streets-IMG_9399.webp", w: 2592, h: 1944, alt: "Streets" },
+      { src: "../Desktop/images/IMG_9408 - Copy.JPG", display: "display/streets-IMG_9408_-_Copy.jpg", thumb: "thumbs/streets-IMG_9408_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
+      { src: "../Desktop/images/PC240652 (1).JPG", display: "display/streets-PC240652_1.jpg", thumb: "thumbs/streets-PC240652_1.webp", w: 2000, h: 1500, alt: "Boats in a line on a calm sea at dusk", caption: "Boats at dusk" },
+      { src: "../Desktop/images/PC240644 (1).jpg", display: "display/streets-PC240644_1.jpg", thumb: "thumbs/streets-PC240644_1.webp", w: 2000, h: 1500, alt: "Black cat in an arched stone niche at sunset", caption: "Cat in the arch" },
+      { src: "../Desktop/images/PC240625 (1).jpg", display: "display/streets-PC240625_1.jpg", thumb: "thumbs/streets-PC240625_1.webp", w: 2000, h: 1500, alt: "Fishing boat on the sea under an orange sky", caption: "Fishing boat at sunset" }
     ]
   },
   {
     id: "architecture",
     title: "3 — Architecture",
     photos: [
-      { src: "IMG_9065.JPG", display: "display/architecture-IMG_9065.jpg", thumb: "thumbs/architecture-IMG_9065.webp", w: 2592, h: 1944, alt: "Architecture" },
-      { src: "af81a961-33fa-43b6-bc81-cd7b64d24b18 - Copy (2).jpg", display: "display/architecture-af81a961-33fa-43b6-bc81-cd7b64d24b18_-_Copy__2_.jpg", thumb: "thumbs/architecture-af81a961-33fa-43b6-bc81-cd7b64d24b18_-_Copy__2_.webp", w: 2560, h: 1920, alt: "Architecture" },
-      { src: "ed0cc41c-a56e-4a27-9d28-00cf1bf413a3 - Copy.jpg", display: "display/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.jpg", thumb: "thumbs/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.webp", w: 2560, h: 1919, alt: "Architecture" },
-      { src: "IMG_9629.jpeg", display: "display/architecture-IMG_9629_-_Copy.jpg", thumb: "thumbs/architecture-IMG_9629_-_Copy.webp", w: 2592, h: 1944, alt: "Architecture" },
-      { src: "b3188397-36de-4730-b300-3c5721e62512.jpg", display: "display/architecture-b3188397-36de-4730-b300-3c5721e62512.jpg", thumb: "thumbs/architecture-b3188397-36de-4730-b300-3c5721e62512.webp", w: 2560, h: 1920, alt: "Architecture" },
-      { src: "22cddfee-60f4-498b-b780-a2fde6e4fe50.jpg", display: "display/architecture-22cddfee-60f4-498b-b780-a2fde6e4fe50.jpg", thumb: "thumbs/architecture-22cddfee-60f4-498b-b780-a2fde6e4fe50.webp", w: 2560, h: 1920, alt: "Architecture" },
-      { src: "IMG_7864.JPG", display: "display/architecture-IMG_7864.jpg", thumb: "thumbs/architecture-IMG_7864.webp", w: 1628, h: 2170, alt: "Architecture" },
-      { src: "IMG_7863.JPG", display: "display/architecture-IMG_7863.jpg", thumb: "thumbs/architecture-IMG_7863.webp", w: 2170, h: 1628, alt: "Architecture" },
-      { src: "IMG_7893 - Copy.JPG", display: "display/architecture-IMG_7893_-_Copy.jpg", thumb: "thumbs/architecture-IMG_7893_-_Copy.webp", w: 1628, h: 2170, alt: "Architecture" },
-      { src: "IMG_8236 - Copy.JPG", display: "display/architecture-IMG_8236_-_Copy.jpg", thumb: "thumbs/architecture-IMG_8236_-_Copy.webp", w: 2108, h: 1132, alt: "Architecture" },
-      { src: "IMG_0097.jpg", display: "display/architecture-IMG_0097.jpg", thumb: "thumbs/architecture-IMG_0097.webp", w: 2304, h: 3072, alt: "Architecture" },
-      { src: "IMG_0145.jpg", display: "display/architecture-IMG_0145.jpg", thumb: "thumbs/architecture-IMG_0145.webp", w: 2304, h: 3072, alt: "Architecture" },
-      { src: "IMG_0153.jpg", display: "display/architecture-IMG_0153.jpg", thumb: "thumbs/architecture-IMG_0153.webp", w: 2304, h: 3072, alt: "Architecture" },
-      { src: "IMG_0059.jpg", display: "display/architecture-IMG_0059.jpg", thumb: "thumbs/architecture-IMG_0059.webp", w: 2304, h: 3072, alt: "Architecture" },
-      { src: "P2080414.jpg", display: "display/architecture-P2080414.jpg", thumb: "thumbs/architecture-P2080414.webp", w: 4288, h: 3216, alt: "Architecture" },
-      { src: "IMG_0068 straightened.jpg", display: "display/architecture-IMG_0068_straightened.jpg", thumb: "thumbs/architecture-IMG_0068_straightened.webp", w: 2472, h: 1494, alt: "Architecture" },
-      { src: "IMG_0087.jpg", display: "display/architecture-IMG_0087.jpg", thumb: "thumbs/architecture-IMG_0087.webp", w: 2304, h: 3072, alt: "Architecture" }
+      { src: "../Desktop/digi cam/100CANON/IMG_9065.JPG", display: "display/architecture-IMG_9065.jpg", thumb: "thumbs/architecture-IMG_9065.webp", w: 2592, h: 1944, alt: "Architecture" },
+      { src: "../Desktop/images/af81a961-33fa-43b6-bc81-cd7b64d24b18 - Copy (2).jpg", display: "display/architecture-af81a961-33fa-43b6-bc81-cd7b64d24b18_-_Copy__2_.jpg", thumb: "thumbs/architecture-af81a961-33fa-43b6-bc81-cd7b64d24b18_-_Copy__2_.webp", w: 2560, h: 1920, alt: "Architecture" },
+      { src: "../Desktop/images/ed0cc41c-a56e-4a27-9d28-00cf1bf413a3 - Copy.jpg", display: "display/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.jpg", thumb: "thumbs/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.webp", w: 2560, h: 1919, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_9629 - Copy.jpeg", display: "display/architecture-IMG_9629_-_Copy.jpg", thumb: "thumbs/architecture-IMG_9629_-_Copy.webp", w: 2592, h: 1944, alt: "Architecture" },
+      { src: "../Desktop/images/b3188397-36de-4730-b300-3c5721e62512.jpg", display: "display/architecture-b3188397-36de-4730-b300-3c5721e62512.jpg", thumb: "thumbs/architecture-b3188397-36de-4730-b300-3c5721e62512.webp", w: 2560, h: 1920, alt: "Architecture" },
+      { src: "../Desktop/images/22cddfee-60f4-498b-b780-a2fde6e4fe50.jpg", display: "display/architecture-22cddfee-60f4-498b-b780-a2fde6e4fe50.jpg", thumb: "thumbs/architecture-22cddfee-60f4-498b-b780-a2fde6e4fe50.webp", w: 2560, h: 1920, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_7864.JPG", display: "display/architecture-IMG_7864.jpg", thumb: "thumbs/architecture-IMG_7864.webp", w: 1628, h: 2170, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_7863.JPG", display: "display/architecture-IMG_7863.jpg", thumb: "thumbs/architecture-IMG_7863.webp", w: 2170, h: 1628, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_7893 - Copy.JPG", display: "display/architecture-IMG_7893_-_Copy.jpg", thumb: "thumbs/architecture-IMG_7893_-_Copy.webp", w: 1628, h: 2170, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_8236 - Copy.JPG", display: "display/architecture-IMG_8236_-_Copy.jpg", thumb: "thumbs/architecture-IMG_8236_-_Copy.webp", w: 2108, h: 1132, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0097.jpg", display: "display/architecture-IMG_0097.jpg", thumb: "thumbs/architecture-IMG_0097.webp", w: 2304, h: 3072, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0145.jpg", display: "display/architecture-IMG_0145.jpg", thumb: "thumbs/architecture-IMG_0145.webp", w: 2304, h: 3072, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0153.jpg", display: "display/architecture-IMG_0153.jpg", thumb: "thumbs/architecture-IMG_0153.webp", w: 2304, h: 3072, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0059.jpg", display: "display/architecture-IMG_0059.jpg", thumb: "thumbs/architecture-IMG_0059.webp", w: 2304, h: 3072, alt: "Architecture" },
+      { src: "../Desktop/images/P2080414.jpg", display: "display/architecture-P2080414.jpg", thumb: "thumbs/architecture-P2080414.webp", w: 4288, h: 3216, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0068 straightened.jpg", display: "display/architecture-IMG_0068_straightened.jpg", thumb: "thumbs/architecture-IMG_0068_straightened.webp", w: 2472, h: 1494, alt: "Architecture" },
+      { src: "../Desktop/images/IMG_0087.jpg", display: "display/architecture-IMG_0087.jpg", thumb: "thumbs/architecture-IMG_0087.webp", w: 2304, h: 3072, alt: "Architecture" }
     ]
   },
   {
     id: "designs",
     title: "4 — Designs",
     photos: [
-      { src: "stamp02.png", display: "display/designs-stamp02.jpg", thumb: "thumbs/designs-stamp02.webp", w: 2518, h: 1944, alt: "Designs" },
-      { src: "eid.jpg", display: "display/designs-eid.jpg", thumb: "thumbs/designs-eid.webp", w: 960, h: 1280, alt: "Designs" },
-      { src: "IMG_9408.jpg", display: "display/designs-IMG_9408.jpg", thumb: "thumbs/designs-IMG_9408.webp", w: 2540, h: 1905, alt: "Designs" },
-      { src: "luna-Recovered.jpg", display: "display/designs-luna-Recovered.jpg", thumb: "thumbs/designs-luna-Recovered.webp", w: 3216, h: 4288, alt: "Designs" },
-      { src: "P1010203-Recovered-Recovered-Recovered-Recovered.jpg", display: "display/designs-P1010203-Recovered-Recovered-Recovered-Recovered.jpg", thumb: "thumbs/designs-P1010203-Recovered-Recovered-Recovered-Recovered.webp", w: 4288, h: 3216, alt: "Designs" },
-      { src: "postcard01.jpg", display: "display/designs-postcard01.jpg", thumb: "thumbs/designs-postcard01.webp", w: 1417, h: 990, alt: "Designs" },
-      { src: "stamp01.png", display: "display/designs-stamp01.jpg", thumb: "thumbs/designs-stamp01.webp", w: 1338, h: 1512, alt: "Designs" }
+      { src: "../Desktop/images/stamp02.png", display: "display/designs-stamp02.jpg", thumb: "thumbs/designs-stamp02.webp", w: 2518, h: 1944, alt: "Designs" },
+      { src: "../Desktop/images/eid.jpg", display: "display/designs-eid.jpg", thumb: "thumbs/designs-eid.webp", w: 960, h: 1280, alt: "Designs" },
+      { src: "../Desktop/images/IMG_9408.jpg", display: "display/designs-IMG_9408.jpg", thumb: "thumbs/designs-IMG_9408.webp", w: 2540, h: 1905, alt: "Designs" },
+      { src: "../Desktop/images/luna-Recovered.jpg", display: "display/designs-luna-Recovered.jpg", thumb: "thumbs/designs-luna-Recovered.webp", w: 3216, h: 4288, alt: "Designs" },
+      { src: "../Desktop/images/P1010203-Recovered-Recovered-Recovered-Recovered.jpg", display: "display/designs-P1010203-Recovered-Recovered-Recovered-Recovered.jpg", thumb: "thumbs/designs-P1010203-Recovered-Recovered-Recovered-Recovered.webp", w: 4288, h: 3216, alt: "Designs" },
+      { src: "../Desktop/images/postcard01.jpg", display: "display/designs-postcard01.jpg", thumb: "thumbs/designs-postcard01.webp", w: 1417, h: 990, alt: "Designs" },
+      { src: "../Desktop/images/stamp01.png", display: "display/designs-stamp01.jpg", thumb: "thumbs/designs-stamp01.webp", w: 1338, h: 1512, alt: "Designs" }
     ]
   }
 ];
@@ -897,7 +897,14 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // Each box gets its own patch beside the menu table, so it never covers it.
   function patch(i, W, H, narrow) {
-    if (narrow) return { x: (i % 2) * W / 2, y: Math.floor(i / 2) * H / 4, w: W / 2, h: H / 4 };
+    if (narrow) {
+      // Two boxes above the menu table and two below it.
+      const top = layer.getBoundingClientRect().top;
+      const at = sel => index.querySelector(sel).getBoundingClientRect();
+      const y = i < 2 ? at(".title").bottom - top + 8 : at(".hint").bottom - top + 8;
+      const h = i < 2 ? at(".menu").top - top - 8 - y : H - y;
+      return { x: (i % 2) * W / 2, y, w: W / 2, h };
+    }
     const menu = index.querySelector(".menu").getBoundingClientRect();
     const box = layer.getBoundingClientRect();
     const left = menu.left - box.left - 20, right = menu.right - box.left + 20;
@@ -917,10 +924,9 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     if (!W || !H) return; // the menu is not on screen
     const narrow = window.innerWidth < 900;
     walkers.forEach((k, i) => {
+      if (narrow && i > 3) return;
       let jx = 0, jy = 0, grow = 0;
       const area = patch(i, W, H, narrow);
-      if (area.h < 70) { k.el.style.visibility = "hidden"; return; }
-      k.el.style.visibility = "";
       const ratio = k.img.getAttribute("height") / k.img.getAttribute("width");
       // Fit the box inside its patch, leaving room for the label and some movement.
       const w = Math.max(40, Math.min(150 * k.size, area.w - 24, (area.h - 48) / ratio));
