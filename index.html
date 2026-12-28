@@ -897,22 +897,9 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // Each box gets its own patch beside the menu table, so it never covers it.
   function patch(i, W, H, narrow) {
+    if (narrow) return { x: (i % 2) * W / 2, y: Math.floor(i / 2) * H / 4, w: W / 2, h: H / 4 };
     const menu = index.querySelector(".menu").getBoundingClientRect();
     const box = layer.getBoundingClientRect();
-    if (narrow) {
-      // On a phone there is no room beside the menu: frame it above and below instead.
-      const title = index.querySelector(".title").getBoundingClientRect();
-      const hint = index.querySelector(".hint").getBoundingClientRect();
-      const topEnd = title.top - box.top - 8;
-      const bottomStart = hint.bottom - box.top + 8;
-      const topBand = i < 4;
-      return {
-        x: 0,
-        y: topBand ? 6 : bottomStart,
-        w: W,
-        h: topBand ? Math.max(0, topEnd - 6) : Math.max(0, H - bottomStart)
-      };
-    }
     const left = menu.left - box.left - 20, right = menu.right - box.left + 20;
     const reach = Math.min(left, W - right, 380);
     const top = Math.max(0, menu.top - box.top - 40);
@@ -936,7 +923,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       k.el.style.visibility = "";
       const ratio = k.img.getAttribute("height") / k.img.getAttribute("width");
       // Fit the box inside its patch, leaving room for the label and some movement.
-      const w = Math.max(40, Math.min((narrow ? 95 : 150) * k.size, area.w - 24, (area.h - 48) / ratio));
+      const w = Math.max(40, Math.min(150 * k.size, area.w - 24, (area.h - 48) / ratio));
             const maxX = Math.max(0, area.w - w - 6), maxY = Math.max(0, area.h - w * ratio - 34);
       if (k.x === null) { k.x = rand(0, maxX); k.y = rand(0, maxY); }
       if (!k.held && !still.matches) {
