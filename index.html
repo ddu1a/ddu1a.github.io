@@ -314,12 +314,12 @@ const categories = [
       { src: "../Desktop/digi cam/100CANON/IMG_9788.JPG", display: "display/nature-IMG_9788.jpg", thumb: "thumbs/nature-IMG_9788.webp", w: 1944, h: 2592, alt: "Nature" },
       { src: "../Desktop/images/P4030057.JPG", display: "display/nature-P4030057.jpg", thumb: "thumbs/nature-P4030057.webp", w: 4288, h: 3216, alt: "Nature" },
       { src: "../Desktop/images/2 - Copy.jpg", display: "display/nature-2_-_Copy.jpg", thumb: "thumbs/nature-2_-_Copy.webp", w: 2000, h: 1500, alt: "Ducks swimming on water", caption: "Ducks on water" },
+      { src: "../Desktop/images/P4030079.JPG", display: "display/nature-P4030079.jpg", thumb: "thumbs/nature-P4030079.webp", w: 4288, h: 3216, alt: "Nature" },
+      { src: "../Desktop/images/P4030083.JPG", display: "display/nature-P4030083.jpg", thumb: "thumbs/nature-P4030083.webp", w: 4288, h: 3216, alt: "Nature" },
       { src: "../Desktop/images/10 - Copy.jpg", display: "display/nature-10_-_Copy.jpg", thumb: "thumbs/nature-10_-_Copy.webp", w: 2000, h: 1600, alt: "Pigeon taking flight from a post", caption: "Pigeon in flight" },
       { src: "../Desktop/images/3 - Copy.jpg", display: "display/nature-3_-_Copy.jpg", thumb: "thumbs/nature-3_-_Copy.webp", w: 1500, h: 2000, alt: "Black and white crow portrait", caption: "Crow portrait" },
       { src: "../Desktop/images/14 - Copy.jpg", display: "display/nature-14_-_Copy.jpg", thumb: "thumbs/nature-14_-_Copy.webp", w: 1499, h: 2000, alt: "Tree and street lamp silhouette at sunset", caption: "Golden hour silhouette" },
       { src: "../Desktop/images/15 - Copy.jpg", display: "display/nature-15_-_Copy.jpg", thumb: "thumbs/nature-15_-_Copy.webp", w: 2000, h: 1499, alt: "Stormy clouds glowing with sunset light over mountains", caption: "Sunset clouds" },
-      { src: "../Desktop/images/P4030079.JPG", display: "display/nature-P4030079.jpg", thumb: "thumbs/nature-P4030079.webp", w: 4288, h: 3216, alt: "Nature" },
-      { src: "../Desktop/images/P4030083.JPG", display: "display/nature-P4030083.jpg", thumb: "thumbs/nature-P4030083.webp", w: 4288, h: 3216, alt: "Nature" },
       { src: "../Desktop/images/PB150582.jpg", display: "display/nature-PB150582.jpg", thumb: "thumbs/nature-PB150582.webp", w: 1948, h: 1020, alt: "Nature" }
     ]
   },
@@ -975,7 +975,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 </script>
 <script>
 /* Split section grids into named groups (same order as the photo list). */
-Object.entries({"nature": [["Luna", 4], ["Forest", 10], ["Sky", 7]], "streets": [["People", 5], ["Places", 9]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 2]]}).forEach(([id, groups]) => {
+Object.entries({"nature": [["Luna", 4], ["Forest", 12], ["Sky", 5]], "streets": [["People", 5], ["Places", 9]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 2]]}).forEach(([id, groups]) => {
   const grid = document.getElementById("grid-" + id);
   const tiles = [...grid.querySelectorAll(".tile")];
   const jump = document.createElement("div");
