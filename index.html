@@ -160,7 +160,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 #viewer.is-error #big{visibility:hidden;}
 #viewer.is-error .viewer-original{display:none;}
 .viewer-note{position:absolute;pointer-events:none;text-align:center;padding:20px;}
-@media (max-width:560px){body{font-size:19px;}.hud span{display:none;}.tab.folder-tab,.tabs .off{font-size:19px;padding:2px 8px;}.tab-count{display:none;}.menu .tab-count{display:inline;}.viewer-bar{display:flex;flex-wrap:wrap;row-gap:6px;}#caption{order:3;flex-basis:100%;white-space:normal;overflow:visible;}.viewer-stage{padding-bottom:64px;}}
+@media (max-width:560px){body{font-size:19px;}.hud span{display:none;}.tab.folder-tab,.tabs .off{font-size:19px;padding:2px 8px;}.tab-count{display:none;}.menu .tab-count{display:inline;}.viewer-bar{grid-template-columns:1fr auto;column-gap:24px;row-gap:10px;padding:10px 12px;}#counter{grid-column:1;grid-row:1;white-space:nowrap;align-self:center;}#caption{grid-column:1/-1;grid-row:2;white-space:normal;overflow:visible;}.viewer-actions{grid-column:2;grid-row:1;gap:14px;}.viewer-stage{padding-bottom:64px;}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}.reveal .tile{opacity:1;}.cloud{display:none;}}
 </style>
 </head>
