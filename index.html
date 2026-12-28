@@ -907,9 +907,9 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       const bottomStart = hint.bottom - box.top + 8;
       const topBand = i < 4;
       return {
-        x: (i % 4) * W / 4,
+        x: 0,
         y: topBand ? 6 : bottomStart,
-        w: W / 4,
+        w: W,
         h: topBand ? Math.max(0, topEnd - 6) : Math.max(0, H - bottomStart)
       };
     }
@@ -936,7 +936,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       k.el.style.visibility = "";
       const ratio = k.img.getAttribute("height") / k.img.getAttribute("width");
       // Fit the box inside its patch, leaving room for the label and some movement.
-      const w = Math.max(40, Math.min(150 * k.size, area.w - 24, (area.h - 48) / ratio));
+      const w = Math.max(40, Math.min((narrow ? 95 : 150) * k.size, area.w - 24, (area.h - 48) / ratio));
             const maxX = Math.max(0, area.w - w - 6), maxY = Math.max(0, area.h - w * ratio - 34);
       if (k.x === null) { k.x = rand(0, maxX); k.y = rand(0, maxY); }
       if (!k.held && !still.matches) {
