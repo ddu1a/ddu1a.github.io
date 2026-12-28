@@ -92,6 +92,12 @@ img{display:block;}
 .says::after{content:"";position:absolute;right:14px;top:100%;margin-top:3px;width:14px;height:10px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);}
 @media (prefers-reduced-motion:reduce){.luna .walking{display:none;}.luna .sitting,.luna .says{display:block;}}
 @keyframes say{from{opacity:0;transform:translateY(10px) scale(.7);}}
+/* intro video, before the title screen */
+#intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+#intro video{width:min(100%,calc(100dvh * 4 / 5));height:auto;max-height:100%;object-fit:contain;image-rendering:pixelated;}
+#intro.is-out{opacity:0;transition:opacity .35s steps(4);pointer-events:none;}
+.intro-bar{position:absolute;top:14px;right:14px;z-index:2;display:flex;gap:10px;}
+@media (max-width:560px){.intro-bar{top:10px;right:10px;gap:8px;}.intro-bar .btn{font-size:17px;padding:4px 10px;}}
 /* screen wipe */
 .wipe{position:fixed;inset:0;z-index:80;pointer-events:none;display:flex;flex-direction:column;}
 .wipe i{flex:1;background:var(--ink);transform:scaleX(0);transform-origin:left;}
@@ -165,6 +171,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 </style>
 </head>
 <body id="top">
+<div id="intro" role="dialog" aria-modal="true" aria-label="Intro">
+  <video id="introVideo" src="A_gmae.mp4" autoplay muted playsinline preload="auto"></video>
+  <div class="intro-bar">
+    <button class="btn" id="introPlay" type="button" hidden>Play intro</button>
+    <button class="btn" id="introSound" type="button">Sound off</button>
+    <button class="btn" id="introSkip" type="button">Skip &raquo;</button>
+  </div>
+</div>
+
 <div id="cover" role="dialog" aria-modal="true" aria-label="Open the archive">
   <div class="stars" aria-hidden="true"><i style="left:8%;top:18%;animation-delay:-0s"></i><i style="left:19%;top:64%;animation-delay:-0.7s"></i><i style="left:31%;top:9%;animation-delay:-1.3s"></i><i style="left:72%;top:13%;animation-delay:-0.4s"></i><i style="left:88%;top:33%;animation-delay:-1.6s"></i><i style="left:12%;top:42%;animation-delay:-1s"></i><i style="left:81%;top:68%;animation-delay:-0.2s"></i><i style="left:63%;top:6%;animation-delay:-1.8s"></i><i style="left:94%;top:55%;animation-delay:-0.9s"></i><i style="left:4%;top:77%;animation-delay:-1.5s"></i></div>
   <svg class="cloud" style="top:14%;animation-delay:-4s" viewBox="0 0 12 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h4v1h2v1h3v2H0V2h2V1h1z"/></svg><svg class="cloud" style="top:27%;animation-delay:-17s" viewBox="0 0 12 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h4v1h2v1h3v2H0V2h2V1h1z"/></svg>
@@ -665,15 +680,17 @@ function wipe(middle) {
 /* ── Title screen ───────────────────────────────────────────────────── */
 (function () {
   const btn = $("open"), page = $("page"), hud = document.querySelector(".hud");
-  let opening = false;
+  const intro = $("intro"), video = $("introVideo");
+  const skip = $("introSkip"), sound = $("introSound"), playBtn = $("introPlay");
+  let opening = false, introDone = false;
   const show = () => {
     opening = false;
     root.classList.add("has-cover", "is-locked");
     page.inert = true;
-    btn.focus({ preventScroll: true });
+    if (intro.hidden) btn.focus({ preventScroll: true });
   };
   const open = () => {
-    if (opening || !root.classList.contains("has-cover")) return;
+    if (opening || !root.classList.contains("has-cover") || !intro.hidden) return;
     opening = true;
     wipe(() => {
       try { sessionStorage.setItem("coverSeen", "1"); } catch (e) {}
@@ -682,7 +699,7 @@ function wipe(middle) {
     });
   };
   btn.addEventListener("click", open);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") open(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") intro.hidden ? open() : finishIntro(); });
   // The star and name in the top bar go back to the title screen.
   hud.addEventListener("click", e => {
     e.preventDefault();
@@ -692,7 +709,36 @@ function wipe(middle) {
       show();
     });
   });
-  if (root.classList.contains("has-cover")) show();
+
+  /* ── Intro video plays first, then reveals "duaa presents" ────────── */
+  function finishIntro() {
+    if (introDone || intro.hidden) return;
+    introDone = true;
+    video.pause();
+    intro.classList.add("is-out");
+    setTimeout(() => {
+      intro.hidden = true;
+      intro.classList.remove("is-out");
+      if (root.classList.contains("has-cover")) btn.focus({ preventScroll: true });
+    }, 360);
+  }
+  if (root.classList.contains("has-cover")) {
+    root.classList.add("is-locked");
+    video.muted = true;
+    const attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch(() => { if (!introDone) playBtn.hidden = false; });
+    video.addEventListener("ended", finishIntro, { once: true });
+    video.addEventListener("error", finishIntro, { once: true });
+    skip.addEventListener("click", finishIntro);
+    playBtn.addEventListener("click", () => { playBtn.hidden = true; video.play().catch(finishIntro); });
+    sound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      sound.textContent = video.muted ? "Sound off" : "Sound on";
+    });
+  } else {
+    intro.hidden = true;
+  }
+  show();
 })();
 
 /* ── About text types itself, like a game dialog ────────────────────── */
