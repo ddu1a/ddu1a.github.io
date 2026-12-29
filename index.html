@@ -330,21 +330,21 @@ const categories = [
     photos: [
       { src: "../Desktop/digi cam/100CANON/IMG_9399.JPG", display: "display/streets-IMG_9399.jpg", thumb: "thumbs/streets-IMG_9399.webp", w: 2592, h: 1944, alt: "Streets" },
       { src: "../Desktop/images/IMG_9408 - Copy.JPG", display: "display/streets-IMG_9408_-_Copy.jpg", thumb: "thumbs/streets-IMG_9408_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "../Desktop/images/IMG_9117 - Copy.JPG", display: "display/streets-IMG_9117_-_Copy.jpg", thumb: "thumbs/streets-IMG_9117_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
-      { src: "../Desktop/images/IMG_6959.jpg", display: "display/streets-IMG_6959.jpg", thumb: "thumbs/streets-IMG_6959.webp", w: 4032, h: 3024, alt: "Streets" },
-      { src: "../Desktop/digi cam/IMG_6437.JPG", display: "display/streets-IMG_6437.jpg", thumb: "thumbs/streets-IMG_6437.webp", w: 3072, h: 2304, alt: "Streets" },
       { src: "../Desktop/images/PC240652 (1).JPG", display: "display/streets-PC240652_1.jpg", thumb: "thumbs/streets-PC240652_1.webp", w: 2000, h: 1500, alt: "Boats in a line on a calm sea at dusk", caption: "Boats at dusk" },
       { src: "../Desktop/images/PC240625 (1).jpg", display: "display/streets-PC240625_1.jpg", thumb: "thumbs/streets-PC240625_1.webp", w: 2000, h: 1500, alt: "Fishing boat on the sea under an orange sky", caption: "Fishing boat at sunset" },
       { src: "../Desktop/images/PC240644 (1).jpg", display: "display/streets-PC240644_1.jpg", thumb: "thumbs/streets-PC240644_1.webp", w: 2000, h: 1500, alt: "Black cat in an arched stone niche at sunset", caption: "Cat in the arch" },
+      { src: "../Desktop/images/PC240634.JPG", display: "display/streets-PC240634.jpg", thumb: "thumbs/streets-PC240634.webp", w: 4288, h: 3216, alt: "Building on stilts over a calm sea at dusk", caption: "House on the water" },
+      { src: "../Desktop/images/PC240635.JPG", display: "display/streets-PC240635.jpg", thumb: "thumbs/streets-PC240635.webp", w: 4288, h: 3216, alt: "Mountain ridge across calm water at dusk", caption: "Mountain across the bay" },
+      { src: "../Desktop/images/PC240636.JPG", display: "display/streets-PC240636.jpg", thumb: "thumbs/streets-PC240636.webp", w: 4288, h: 3216, alt: "People fishing from breakwater rocks at dusk", caption: "Fishing at dusk" },
+      { src: "../Desktop/images/IMG_9117 - Copy.JPG", display: "display/streets-IMG_9117_-_Copy.jpg", thumb: "thumbs/streets-IMG_9117_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
       { src: "../Desktop/images/IMG_9128 - Copy.JPG", display: "display/streets-IMG_9128_-_Copy.jpg", thumb: "thumbs/streets-IMG_9128_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
       { src: "../Desktop/images/IMG_7760.jpg", display: "display/streets-IMG_7760.jpg", thumb: "thumbs/streets-IMG_7760.webp", w: 4032, h: 3024, alt: "Streets" },
       { src: "../Desktop/images/IMG_9568 - Copy.JPG", display: "display/streets-IMG_9568_-_Copy.jpg", thumb: "thumbs/streets-IMG_9568_-_Copy.webp", w: 2592, h: 1944, alt: "Streets" },
       { src: "../Desktop/digi cam/IMG_6406.JPG", display: "display/streets-IMG_6406.jpg", thumb: "thumbs/streets-IMG_6406.webp", w: 3072, h: 2304, alt: "Streets" },
+      { src: "../Desktop/images/IMG_6959.jpg", display: "display/streets-IMG_6959.jpg", thumb: "thumbs/streets-IMG_6959.webp", w: 4032, h: 3024, alt: "Streets" },
+      { src: "../Desktop/digi cam/IMG_6437.JPG", display: "display/streets-IMG_6437.jpg", thumb: "thumbs/streets-IMG_6437.webp", w: 3072, h: 2304, alt: "Streets" },
       { src: "../Desktop/images/IMG_7866.JPG", display: "display/streets-IMG_7866.jpg", thumb: "thumbs/streets-IMG_7866.webp", w: 2253, h: 3543, alt: "Streets" },
-      { src: "../Desktop/images/P4050106.jpeg", display: "display/streets-P4050106.jpg", thumb: "thumbs/streets-P4050106.webp", w: 4288, h: 3216, alt: "Streets" },
-      { src: "../Desktop/images/PC240634.JPG", display: "display/streets-PC240634.jpg", thumb: "thumbs/streets-PC240634.webp", w: 4288, h: 3216, alt: "Building on stilts over a calm sea at dusk", caption: "House on the water" },
-      { src: "../Desktop/images/PC240635.JPG", display: "display/streets-PC240635.jpg", thumb: "thumbs/streets-PC240635.webp", w: 4288, h: 3216, alt: "Mountain ridge across calm water at dusk", caption: "Mountain across the bay" },
-      { src: "../Desktop/images/PC240636.JPG", display: "display/streets-PC240636.jpg", thumb: "thumbs/streets-PC240636.webp", w: 4288, h: 3216, alt: "People fishing from breakwater rocks at dusk", caption: "Fishing at dusk" }
+      { src: "../Desktop/images/P4050106.jpeg", display: "display/streets-P4050106.jpg", thumb: "thumbs/streets-P4050106.webp", w: 4288, h: 3216, alt: "Streets" }
     ]
   },
   {
@@ -979,7 +979,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 </script>
 <script>
 /* Split section grids into named groups (same order as the photo list). */
-Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": [["People", 5], ["Places", 12]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 2]]}).forEach(([id, groups]) => {
+Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": [["Sea", 8], ["Town", 5], ["Night", 4]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 2]]}).forEach(([id, groups]) => {
   const grid = document.getElementById("grid-" + id);
   const tiles = [...grid.querySelectorAll(".tile")];
   const jump = document.createElement("div");
