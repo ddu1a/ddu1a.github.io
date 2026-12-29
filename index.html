@@ -1042,7 +1042,7 @@ Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": 
   }
   function draw() {
     const item = items[current];
-    box.hidden = !on || !viewer.open || !item;
+    box.hidden = !on || !viewer.open || !item || item.id.startsWith("designs-");
     if (box.hidden) return;
     const rowsBox = add("div", "ro-rows", "");
     const name = item.id.split("-")[0];
