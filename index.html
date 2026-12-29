@@ -203,21 +203,25 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 .group{scroll-margin-top:calc(var(--bar) + 120px);max-width:1300px;margin:0 auto 24px;}
 .group h3{font-weight:400;font-size:30px;text-transform:uppercase;border-bottom:var(--px) solid var(--ink);padding-bottom:6px;margin-bottom:28px;}
 .group .grid{margin:0;}
-/* photo data readout */
-#readout{position:absolute;pointer-events:none;overflow:hidden;font-size:15px;line-height:1.25;text-transform:uppercase;color:#d3ec9e;--ink:#d3ec9e;--bg:#142017;text-shadow:1px 1px 0 var(--bg),-1px -1px 0 var(--bg),1px -1px 0 var(--bg),-1px 1px 0 var(--bg);}
-#readout i{position:absolute;width:14px;height:14px;border:2px solid var(--ink);box-shadow:0 0 6px var(--ink);--x:8px;--y:8px;left:var(--x);top:var(--y);animation:spread .5s steps(6) both;}
+/* photo data readout, under the picture */
+#stage{flex-direction:column;gap:14px;}
+#big{flex:0 1 auto;}
+#readout{position:relative;flex:none;width:min(100%,720px);padding:10px 30px;font-size:15px;line-height:1.25;text-transform:uppercase;text-align:center;}
+#readout i{position:absolute;width:14px;height:14px;border:2px solid var(--ink);--x:0px;--y:0px;left:var(--x);top:var(--y);animation:spread .5s steps(6) both;}
 #readout i::after{content:"";position:absolute;inset:2px;border:2px solid var(--ink);}
-#readout i:nth-of-type(2n){--x:calc(100% - 22px);}
-#readout i:nth-of-type(n+3){--y:calc(100% - 22px);}
+#readout i:nth-of-type(2n){--x:calc(100% - 14px);}
+#readout i:nth-of-type(n+3){--y:calc(100% - 14px);}
 @keyframes spread{from{left:calc(50% - 7px);top:calc(50% - 7px);opacity:0;}}
-.ro-text{position:absolute;left:30px;top:28px;right:30px;}
-.ro-title{font-size:24px;white-space:nowrap;margin-bottom:6px;animation:typein .5s steps(14) .3s both;}
+.ro-title{font-size:22px;margin-bottom:4px;animation:typein .5s steps(14) .3s both;}
 @keyframes typein{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0);}}
-.ro-row{display:flex;gap:8px;white-space:nowrap;animation:appear .01s both;}
-.ro-row b{font-weight:400;min-width:6ch;text-align:right;animation:appear .01s both;animation-delay:inherit;}
+.ro-rows{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;}
+.ro-row{white-space:nowrap;animation:appear .01s both;}
+.ro-row b{font-weight:400;margin-right:8px;}
+.ro-row span{opacity:.75;}
 @keyframes appear{from{opacity:0;}}
-.ro-hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;animation:blink 1.1s steps(1) infinite;}
-@media (max-width:560px){#readout{font-size:12px;}.ro-title{font-size:18px;}}
+.ro-hint{margin-top:6px;font-size:.85em;animation:blink 1.1s steps(1) infinite;}
+@media (max-width:560px){#readout{font-size:13px;padding:8px 20px;}.ro-title{font-size:18px;}.ro-rows{gap:2px 14px;}}
+@media (max-height:500px){#stage{padding-top:8px;gap:6px;}#readout{font-size:11px;padding:2px 18px;width:100%;}.ro-title,.ro-hint{display:none;}#readout i{display:none;}}
 </style>
 </head>
 <body id="top">
@@ -1021,21 +1025,15 @@ Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": 
 });
 </script>
 <script>
-/* Data readout over the open photo. Tap the photo or press I to hide or show it. */
+/* Data readout under the open photo. Tap the photo or press I to hide or show it. */
 (function () {
-  const shots = {"thumbs/nature-P4030038.webp": [["80", "ISO"], ["37.6MM", "FOCAL LENGTH"], ["F/4.6", "APERTURE"], ["1/250S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030073.webp": [["80", "ISO"], ["11.6MM", "FOCAL LENGTH"], ["F/8.8", "APERTURE"], ["1/320S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030086.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/7.3", "APERTURE"], ["1/1000S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030098.webp": [["80", "ISO"], ["24.7MM", "FOCAL LENGTH"], ["F/4.5", "APERTURE"], ["1/500S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-IMG_9850.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9862.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/320S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9805.webp": [["80", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/125S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9788.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/500S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-P4030057.webp": [["80", "ISO"], ["14.6MM", "FOCAL LENGTH"], ["F/4.2", "APERTURE"], ["1/800S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030079.webp": [["80", "ISO"], ["7.6MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/640S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030083.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/7.3", "APERTURE"], ["1/640S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-PB150582.webp": [["200", "ISO"], ["110MM", "FOCAL LENGTH"], ["F/5.7", "APERTURE"], ["1/80S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-IMG_9399.webp": [["80", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/160S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9408_-_Copy.webp": [["80", "ISO"], ["14.4MM", "FOCAL LENGTH"], ["F/4.5", "APERTURE"], ["1/250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9117_-_Copy.webp": [["200", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/1250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9128_-_Copy.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/320S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9568_-_Copy.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/640S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_6406.webp": [["80", "ISO"], ["10.1MM", "FOCAL LENGTH"], ["F/3.5", "APERTURE"], ["1/400S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_6959.webp": [["64", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/100S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/streets-IMG_6437.webp": [["800", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/20S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_7866.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/3.3", "APERTURE"], ["1/3S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-P4050106.webp": [["1600", "ISO"], ["37.6MM", "FOCAL LENGTH"], ["F/4.6", "APERTURE"], ["1/800S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/architecture-P2080414.webp": [["80", "ISO"], ["16.2MM", "FOCAL LENGTH"], ["F/9.5", "APERTURE"], ["1/250S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/architecture-IMG_9065.webp": [["250", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/60S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_7863.webp": [["640", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_7893_-_Copy.webp": [["800", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_8236_-_Copy.webp": [["800", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_7864.webp": [["1000", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/18S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_0097.webp": [["320", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/1250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0145.webp": [["200", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/500S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0153.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/80S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0087.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/80S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0059.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/30S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]]};
+  const shots = {"thumbs/nature-P4030038.webp": [["80", "ISO"], ["37.6MM", "FOCAL LENGTH"], ["F/4.6", "APERTURE"], ["1/250S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030073.webp": [["80", "ISO"], ["11.6MM", "FOCAL LENGTH"], ["F/8.8", "APERTURE"], ["1/320S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030086.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/7.3", "APERTURE"], ["1/1000S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030098.webp": [["80", "ISO"], ["24.7MM", "FOCAL LENGTH"], ["F/4.5", "APERTURE"], ["1/500S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-IMG_9850.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9862.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/320S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9805.webp": [["80", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/125S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-IMG_9788.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/500S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/nature-P4030057.webp": [["80", "ISO"], ["14.6MM", "FOCAL LENGTH"], ["F/4.2", "APERTURE"], ["1/800S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030079.webp": [["80", "ISO"], ["7.6MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/640S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-P4030083.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/7.3", "APERTURE"], ["1/640S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/nature-PB150582.webp": [["200", "ISO"], ["110MM", "FOCAL LENGTH"], ["F/5.7", "APERTURE"], ["1/80S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-IMG_9399.webp": [["80", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/160S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9408_-_Copy.webp": [["80", "ISO"], ["14.4MM", "FOCAL LENGTH"], ["F/4.5", "APERTURE"], ["1/250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9117_-_Copy.webp": [["200", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/1250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9128_-_Copy.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/320S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_9568_-_Copy.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/640S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_6406.webp": [["80", "ISO"], ["10.1MM", "FOCAL LENGTH"], ["F/3.5", "APERTURE"], ["1/400S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_6959.webp": [["64", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/100S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/streets-IMG_6437.webp": [["800", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/20S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-IMG_7866.webp": [["80", "ISO"], ["5MM", "FOCAL LENGTH"], ["F/3.3", "APERTURE"], ["1/3S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-P4050106.webp": [["1600", "ISO"], ["37.6MM", "FOCAL LENGTH"], ["F/4.6", "APERTURE"], ["1/800S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/architecture-P2080414.webp": [["80", "ISO"], ["16.2MM", "FOCAL LENGTH"], ["F/9.5", "APERTURE"], ["1/250S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/architecture-IMG_9065.webp": [["250", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/60S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_7863.webp": [["640", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_7893_-_Copy.webp": [["800", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_8236_-_Copy.webp": [["800", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/30S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_7864.webp": [["1000", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/18S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_0097.webp": [["320", "ISO"], ["17.4MM", "FOCAL LENGTH"], ["F/4.9", "APERTURE"], ["1/1250S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0145.webp": [["200", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/500S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0153.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/80S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0087.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/80S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/architecture-IMG_0059.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/2.8", "APERTURE"], ["1/30S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]], "thumbs/streets-PC240652_1.webp": [["80", "ISO"], ["24.7MM", "FOCAL LENGTH"], ["F/4.5", "APERTURE"], ["1/50S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-PC240625_1.webp": [["80", "ISO"], ["80.3MM", "FOCAL LENGTH"], ["F/5.0", "APERTURE"], ["1/250S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-PC240644_1.webp": [["80", "ISO"], ["5.5MM", "FOCAL LENGTH"], ["F/3.4", "APERTURE"], ["1/80S", "SHUTTER"], ["SP-610UZ", "CAMERA"]], "thumbs/streets-IMG_7760.webp": [["50", "ISO"], ["5.1MM", "FOCAL LENGTH"], ["F/1.6", "APERTURE"], ["1/401S", "SHUTTER"], ["iPhone 13", "CAMERA"]], "thumbs/architecture-IMG_9629_-_Copy.webp": [["80", "ISO"], ["5.8MM", "FOCAL LENGTH"], ["F/8.0", "APERTURE"], ["1/200S", "SHUTTER"], ["Canon DIGITAL IXUS 70", "CAMERA"]]};
   const box = document.createElement("div");
   box.id = "readout";
   box.hidden = true;
   stage.append(box);
   let on = true;
 
-  function place() {
-    box.style.left = big.offsetLeft + "px";
-    box.style.top = big.offsetTop + "px";
-    box.style.width = big.offsetWidth + "px";
-    box.style.height = big.offsetHeight + "px";
-  }
   function add(tag, cls, text) {
     const el = document.createElement(tag);
     el.className = cls;
@@ -1046,18 +1044,17 @@ Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": 
     const item = items[current];
     box.hidden = !on || !viewer.open || !item;
     if (box.hidden) return;
-    const text = add("div", "ro-text", "");
+    const rowsBox = add("div", "ro-rows", "");
     const name = item.id.split("-")[0];
-    text.append(add("p", "ro-title", "[ " + name + " [" + String(current + 1).padStart(3, "0") + "] ]"));
+    const title = add("p", "ro-title", "[ " + name + " [" + String(current + 1).padStart(3, "0") + "] ]");
     const rows = (shots[item.thumb] || []).concat([[item.w + "X" + item.h, "PIXELS"]]);
     rows.forEach((row, i) => {
-      const line = add("p", "ro-row", "");
+      const line = add("span", "ro-row", "");
       line.style.animationDelay = (0.7 + i * 0.12) + "s";
       line.append(add("b", "", row[0]), add("span", "", row[1]));
-      text.append(line);
+      rowsBox.append(line);
     });
-    box.replaceChildren(...[0, 1, 2, 3].map(() => add("i", "", "")), text, add("p", "ro-hint", "[ tap photo to hide ]"));
-    place();
+    box.replaceChildren(...[0, 1, 2, 3].map(() => add("i", "", "")), title, rowsBox, add("p", "ro-hint", "[ tap photo to hide ]"));
   }
 
   big.addEventListener("load", draw);
@@ -1070,7 +1067,6 @@ Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": 
     if (viewer.open && big.complete && !viewer.classList.contains("is-loading")) draw();
     else box.hidden = true;
   }).observe(viewer, { attributes: true, attributeFilter: ["open"] });
-  window.addEventListener("resize", place);
 
   let start = null;
   big.addEventListener("pointerdown", e => { start = [e.clientX, e.clientY]; });
