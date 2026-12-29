@@ -201,8 +201,10 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 #grid-nature,#grid-streets,#grid-architecture{columns:auto;}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:32px;}
 .group{scroll-margin-top:calc(var(--bar) + 120px);max-width:1300px;margin:0 auto 24px;}
-.group h3{font-weight:400;font-size:30px;text-transform:uppercase;border-bottom:var(--px) solid var(--ink);padding-bottom:6px;margin-bottom:28px;}
+.group h3{font-weight:400;font-size:30px;text-transform:uppercase;border-bottom:var(--px) solid var(--ink);padding-bottom:6px;margin-bottom:12px;}
 .group .grid{margin:0;}
+.hook{margin-bottom:28px;font-size:1.05em;}
+.hook-solo{text-align:center;}
 /* photo data readout, beside the picture, after a scan */
 #stage{gap:28px;}
 #big{flex:0 1 auto;}
@@ -274,7 +276,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
     </div>
     <div class="folder" id="designs">
       <div class="sheet-head"><nav class="tabs" aria-label="Folders"><a class="tab off" href="#nature">Nature</a><a class="tab off" href="#streets">Streets</a><a class="tab off" href="#architecture">Architecture</a><h2 class="tab folder-tab">Designs</h2></nav></div>
-      <div class="sheet-body"><div class="grid" id="grid-designs"></div></div>
+      <div class="sheet-body"><p class="hook hook-solo"></p><div class="grid" id="grid-designs"></div></div>
     </div>
     <noscript>
       <p class="noscript">This gallery is built with JavaScript. Please enable it to view the photos, or visit <a href="https://www.instagram.com/ddu1a/" target="_blank" rel="noopener">instagram.com/ddu1a</a> for the full archive.</p>
@@ -1012,6 +1014,21 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
 </script>
 <script>
+/* One line in duaa's voice under each series title. */
+const hooks = {
+  Luna: "My favourite model never holds a pose.",
+  Forest: "I slow down here, and small things start to show.",
+  Sky: "I look up, because it never does the same thing twice.",
+  Sea: "Where I go when I want everything to be quiet.",
+  Town: "Ordinary corners, caught when the light makes them new.",
+  Night: "The day ends, and the city switches its colours on.",
+  Spanish: "Balconies and windows that still remember another time.",
+  Church: "I came for the arches and stayed for the light.",
+  Mosque: "Patterns that ask you to stand still and look closer.",
+  Medina: "Home is in the narrow alleys and the colours hung above them.",
+  Designs: "When a photo has more to say, I draw around it."
+};
+document.querySelector("#designs .hook").textContent = hooks.Designs;
 /* Split section grids into named groups (same order as the photo list). */
 Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": [["Sea", 9], ["Town", 6], ["Night", 6]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 4]]}).forEach(([id, groups]) => {
   const grid = document.getElementById("grid-" + id);
@@ -1028,7 +1045,10 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
     const inner = document.createElement("div");
     inner.className = "grid";
     inner.append(...tiles.slice(start, start += count));
-    section.append(title, inner);
+    const hook = document.createElement("p");
+    hook.className = "hook";
+    hook.textContent = hooks[name];
+    section.append(title, hook, inner);
     grid.append(section);
     const button = document.createElement("button");
     button.type = "button";
