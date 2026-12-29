@@ -1071,7 +1071,7 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
 /* Pixel symbols, a tappable Luna under each series. */
 (function () {
   const art = {
-    Luna: [".#....#.","###..###",".#....#.","..####..",".######.","########",".##..##.","........"],
+    Luna: ["...##.##...","...##.##...","##.......##","##.......##","....###....","..#######..",".#########.",".#########.",".###...###."],
     Forest: [".....###","...#####","..###.##",".###.###",".##.###.",".#.###..","..###...",".#......"],
     Sky: ["........","...##...","..####..",".######.",".#######","########","########","........"],
     Sea: ["........",".##.....","#..#...#","....###.",".##.....","#..#...#","....###.","........"],
@@ -1089,7 +1089,7 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
     Church: "shh, listen to the echo.", Mosque: "count the little stars.", Medina: "follow me, I know a shortcut.",
     Designs: "can I be on a stamp?"
   };
-  const symbol = name => '<svg class="sym" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="' +
+  const symbol = name => '<svg class="sym" viewBox="0 0 ' + art[name][0].length + " " + art[name].length + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' +
     art[name].map((row, y) => [...row].map((c, x) => c === "#" ? "M" + x + " " + y + "h1v1h-1z" : "").join("")).join("") + '"/></svg>';
   const sitting = document.querySelector(".sitting").innerHTML;
 
