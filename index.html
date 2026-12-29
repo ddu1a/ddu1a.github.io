@@ -348,7 +348,6 @@ const categories = [
       { src: "../Desktop/images/14 - Copy.jpg", display: "display/nature-14_-_Copy.jpg", thumb: "thumbs/nature-14_-_Copy.webp", w: 1499, h: 2000, alt: "Tree and street lamp silhouette at sunset", caption: "Golden hour silhouette" },
       { src: "../Desktop/images/15 - Copy.jpg", display: "display/nature-15_-_Copy.jpg", thumb: "thumbs/nature-15_-_Copy.webp", w: 2000, h: 1499, alt: "Stormy clouds glowing with sunset light over mountains", caption: "Sunset clouds" },
       { src: "../Desktop/images/PB150582.jpg", display: "display/nature-PB150582.jpg", thumb: "thumbs/nature-PB150582.webp", w: 1948, h: 1020, alt: "A golden crescent moon against a black sky", caption: "Crescent moon" },
-      { src: "../Desktop/images/IMG_6743.HEIC", display: "display/nature-IMG_6743.jpg", thumb: "thumbs/nature-IMG_6743.webp", w: 4032, h: 3024, alt: "Clear sea with rocks in front and a pier under a blue sky", caption: "Clear water" },
       { src: "../Desktop/images/PB070533.JPG", display: "display/nature-PB070533.jpg", thumb: "thumbs/nature-PB070533.webp", w: 4288, h: 3216, alt: "A golden sunset sky with bands of cloud above street lamps and rooftops", caption: "Evening sky" }
     ]
   },
@@ -1014,7 +1013,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 </script>
 <script>
 /* Split section grids into named groups (same order as the photo list). */
-Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 8]], "streets": [["Sea", 9], ["Town", 6], ["Night", 6]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 4]]}).forEach(([id, groups]) => {
+Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": [["Sea", 9], ["Town", 6], ["Night", 6]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 4]]}).forEach(([id, groups]) => {
   const grid = document.getElementById("grid-" + id);
   const tiles = [...grid.querySelectorAll(".tile")];
   const jump = document.createElement("div");
