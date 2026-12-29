@@ -229,6 +229,14 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 }
 @media (max-height:500px){#stage{padding-top:8px;}#readout{font-size:13px;width:220px;padding:4px 8px;}.ro-title{font-size:15px;margin-bottom:4px;}.ro-rows{gap:1px 8px;}.ro-hint{display:none;}}
 #viewer:has(#readout:not([hidden])) #caption{visibility:hidden;}@media (max-width:560px){#viewer:has(#readout:not([hidden])) #caption{display:none;}}
+/* series symbols and Luna in each series */
+.sym{display:inline-block;width:.85em;height:.85em;margin-right:12px;fill:currentColor;vertical-align:-.05em;}
+.hook .sym{margin-right:8px;}
+.pal{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px auto 40px;}
+.pal p{min-height:2.4em;text-align:center;}
+.pal p span{display:inline-block;padding:4px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--mid);}
+.pal button{padding:0 8px;border-bottom:var(--px) solid var(--ink);}
+.pal .cat{width:64px;height:56px;}
 </style>
 </head>
 <body id="top">
@@ -1058,6 +1066,54 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
     jump.append(button);
   });
 });
+</script>
+<script>
+/* Pixel symbols, a tappable Luna under each series. */
+(function () {
+  const art = {
+    Luna: [".#....#.","###..###",".#....#.","..####..",".######.","########",".##..##.","........"],
+    Forest: [".....###","...#####","..###.##",".###.###",".##.###.",".#.###..","..###...",".#......"],
+    Sky: ["........","...##...","..####..",".######.",".#######","########","########","........"],
+    Sea: ["........",".##.....","#..#...#","....###.",".##.....","#..#...#","....###.","........"],
+    Town: ["...##...","..####..",".######.","########",".#.##.#.",".######.",".##..##.",".##..##."],
+    Night: ["..###...",".###....","###.....","###.....","###.....","####...#",".######.","..####.."],
+    Spanish: ["..####..",".#.##.#.","#..##..#","########","#..##..#","#..##..#","########","########"],
+    Church: ["...##...","...##...",".######.",".######.","...##...","...##...","...##...","...##..."],
+    Mosque: ["...##...",".#.##.#.","..####..","###..###","###..###","..####..",".#.##.#.","...##..."],
+    Medina: ["..####..",".######.","###..###","##....##","##....##","###..###",".##..##.",".##..##."],
+    Designs: ["......##",".....###","....###.","...###..","..###...",".###....","##......","#......."]
+  };
+  const says = {
+    Luna: "this is my best side.", Forest: "I smell leaves.", Sky: "was that a bird?", Sea: "nice view. too wet.",
+    Town: "I know these streets.", Night: "my favourite hour.", Spanish: "that balcony looks comfy.",
+    Church: "shh, listen to the echo.", Mosque: "count the little stars.", Medina: "follow me, I know a shortcut.",
+    Designs: "can I be on a stamp?"
+  };
+  const symbol = name => '<svg class="sym" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="' +
+    art[name].map((row, y) => [...row].map((c, x) => c === "#" ? "M" + x + " " + y + "h1v1h-1z" : "").join("")).join("") + '"/></svg>';
+  const sitting = document.querySelector(".sitting").innerHTML;
+
+  function pal(name) {
+    const box = document.createElement("div");
+    box.className = "pal";
+    box.innerHTML = '<p aria-live="polite"></p><button type="button" aria-label="Say hello to Luna"><svg class="cat sitting-pal" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">' + sitting + "</svg></button>";
+    const line = box.querySelector("p");
+    box.querySelector("button").addEventListener("click", () => {
+      line.innerHTML = line.firstChild ? "" : "<span></span>";
+      if (line.firstChild) line.firstChild.textContent = says[name];
+    });
+    return box;
+  }
+
+  document.querySelectorAll(".group").forEach(section => {
+    const title = section.querySelector("h3"), name = title.textContent.split(" ")[0];
+    title.insertAdjacentHTML("afterbegin", symbol(name));
+    section.append(pal(name));
+  });
+  const designs = document.querySelector("#designs .sheet-body");
+  designs.querySelector(".hook").insertAdjacentHTML("afterbegin", symbol("Designs"));
+  designs.append(pal("Designs"));
+})();
 </script>
 <script>
 /* Scan and data readout beside the open photo. Tap the photo or press I to hide or show it. */
