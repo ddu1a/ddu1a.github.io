@@ -207,7 +207,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 #stage{gap:28px;}
 #big{flex:0 1 auto;}
 #readout{position:relative;flex:none;width:290px;padding:24px 20px;font-size:19px;line-height:1.25;text-transform:uppercase;}
-.ro-title{font-size:27px;text-align:center;margin-bottom:12px;animation:typein .6s steps(14) 1.75s both;}
+.ro-title{font-size:27px;text-align:center;margin-bottom:12px;white-space:nowrap;animation:typein .6s steps(14) 1.75s both;}
 @keyframes typein{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0);}}
 .ro-rows{display:grid;grid-template-columns:auto auto;justify-content:center;gap:5px 10px;}
 .ro-rows b{font-weight:400;text-align:right;}
@@ -354,12 +354,12 @@ const categories = [
     photos: [
       { src: "../Desktop/digi cam/100CANON/IMG_9399.JPG", display: "display/streets-IMG_9399.jpg", thumb: "thumbs/streets-IMG_9399.webp", w: 2592, h: 1944, alt: "Two people standing on the beach facing the sea", caption: "Watching the waves" },
       { src: "../Desktop/images/IMG_9408 - Copy.JPG", display: "display/streets-IMG_9408_-_Copy.jpg", thumb: "thumbs/streets-IMG_9408_-_Copy.webp", w: 2592, h: 1944, alt: "Two people walking along the shore under a soft evening sky", caption: "Evening stroll" },
-      { src: "../Desktop/images/PC240652 (1).JPG", display: "display/streets-PC240652_1.jpg", thumb: "thumbs/streets-PC240652_1.webp", w: 2000, h: 1500, alt: "Boats in a line on a calm sea at dusk", caption: "Boats at dusk" },
+      { src: "../Desktop/images/PC240652 (1).JPG", display: "display/streets-PC240652_1.jpg", thumb: "thumbs/streets-PC240652_1.webp", w: 2000, h: 1500, alt: "Boats in a line on a calm sea at sunset", caption: "Boats at sunset" },
       { src: "../Desktop/images/PC240625 (1).jpg", display: "display/streets-PC240625_1.jpg", thumb: "thumbs/streets-PC240625_1.webp", w: 2000, h: 1500, alt: "Fishing boat on the sea under an orange sky", caption: "Fishing boat at sunset" },
       { src: "../Desktop/images/PC240644 (1).jpg", display: "display/streets-PC240644_1.jpg", thumb: "thumbs/streets-PC240644_1.webp", w: 2000, h: 1500, alt: "Black cat in an arched stone niche at sunset", caption: "Cat in the arch" },
-      { src: "../Desktop/images/PC240634.JPG", display: "display/streets-PC240634.jpg", thumb: "thumbs/streets-PC240634.webp", w: 4288, h: 3216, alt: "A restaurant on stilts over a calm sea at dusk", caption: "Restaurant on the water" },
-      { src: "../Desktop/images/PC240635.JPG", display: "display/streets-PC240635.jpg", thumb: "thumbs/streets-PC240635.webp", w: 4288, h: 3216, alt: "Mountain ridge across calm water at dusk", caption: "Mountain across the bay" },
-      { src: "../Desktop/images/PC240636.JPG", display: "display/streets-PC240636.jpg", thumb: "thumbs/streets-PC240636.webp", w: 4288, h: 3216, alt: "People fishing from breakwater rocks at dusk", caption: "Fishing at dusk" },
+      { src: "../Desktop/images/PC240634.JPG", display: "display/streets-PC240634.jpg", thumb: "thumbs/streets-PC240634.webp", w: 4288, h: 3216, alt: "A restaurant on stilts over a calm sea at sunset", caption: "Restaurant on the water" },
+      { src: "../Desktop/images/PC240635.JPG", display: "display/streets-PC240635.jpg", thumb: "thumbs/streets-PC240635.webp", w: 4288, h: 3216, alt: "Mountain ridge across calm water at sunset", caption: "Mountain across the bay" },
+      { src: "../Desktop/images/PC240636.JPG", display: "display/streets-PC240636.jpg", thumb: "thumbs/streets-PC240636.webp", w: 4288, h: 3216, alt: "People fishing from breakwater rocks at sunset", caption: "Fishing at sunset" },
       { src: "../Desktop/images/IMG_9117 - Copy.JPG", display: "display/streets-IMG_9117_-_Copy.jpg", thumb: "thumbs/streets-IMG_9117_-_Copy.webp", w: 2592, h: 1944, alt: "Black and white view of two people on horseback among palm trees", caption: "Riders" },
       { src: "../Desktop/images/IMG_9128 - Copy.JPG", display: "display/streets-IMG_9128_-_Copy.jpg", thumb: "thumbs/streets-IMG_9128_-_Copy.webp", w: 2592, h: 1944, alt: "A horse sculpture, palm trees and a row of flags by a white stand", caption: "Show grounds" },
       { src: "../Desktop/images/IMG_7760.jpg", display: "display/streets-IMG_7760.jpg", thumb: "thumbs/streets-IMG_7760.webp", w: 4032, h: 3024, alt: "Lit street lamps against orange clouds above the town", caption: "Lamps at sunset" },
@@ -1079,6 +1079,8 @@ Object.entries({"nature": [["Luna", 5], ["Forest", 12], ["Sky", 5]], "streets": 
       table.append(value, label);
     });
     box.replaceChildren(title, table, add("p", "ro-hint", "[ tap photo to hide ]"));
+    title.style.fontSize = "";
+    for (let size = parseFloat(getComputedStyle(title).fontSize); title.scrollWidth > title.clientWidth && size > 12; ) title.style.fontSize = --size + "px";
     // Sweep the scan line once, only after the picture has finished appearing.
     const token = ++scanToken;
     Promise.all(big.getAnimations().map(a => a.finished)).then(() => {
