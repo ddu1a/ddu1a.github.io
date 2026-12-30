@@ -253,11 +253,17 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 /* viewfinder brackets on photos, chunky scroll bar under the tabs */
 .tile{position:relative;}
 .tile::after{content:"";position:absolute;inset:14px;pointer-events:none;opacity:0;transform:scale(1.08);z-index:1;
-  --c:linear-gradient(#fff,#fff);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.65));
+  --c:linear-gradient(var(--ink),var(--ink));filter:drop-shadow(2px 2px 0 var(--bg));
   background:var(--c) 0 0/24px 4px,var(--c) 0 0/4px 24px,var(--c) 100% 0/24px 4px,var(--c) 100% 0/4px 24px,
     var(--c) 0 100%/24px 4px,var(--c) 0 100%/4px 24px,var(--c) 100% 100%/24px 4px,var(--c) 100% 100%/4px 24px;
   background-repeat:no-repeat;transition:opacity .2s steps(2),transform .25s steps(3);}
 .tile:hover::after,.tile:focus-visible::after,.tile:active::after{opacity:1;transform:none;}
+:root:not(.light):not(.sepia) .tile::after{--c:linear-gradient(#a8ffac,#a8ffac);filter:drop-shadow(0 0 4px rgba(168,255,172,.7)) drop-shadow(2px 2px 0 rgba(0,0,0,.65));}
+/* the photo in the viewfinder stays sharp, the rest of its section softens */
+@media (hover:hover){
+  .tile{transition:filter .15s ease .08s;}
+  #work .folder:has(.tile:hover) .tile:not(:hover){filter:blur(2px) opacity(.5);}
+}
 .scrollbar{height:16px;max-width:560px;margin:10px auto 0;padding:2px;border:3px solid var(--ink);}
 .scrollbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 13px);}
 </style>
