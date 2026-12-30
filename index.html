@@ -238,6 +238,13 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
 .pal p span{display:inline-block;padding:4px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--mid);}
 .pal button{padding:0 8px;border-bottom:var(--px) solid var(--ink);}
 .pal .cat{width:64px;height:56px;}
+/* top button and clickable Luna */
+.to-top{position:fixed;right:14px;bottom:14px;z-index:20;}
+.to-top[hidden],.has-cover .to-top{display:none;}
+.pet{display:block;cursor:pointer;}
+.luna.hop .pet{animation:hop .45s steps(3);}
+@keyframes hop{50%{transform:translateY(-18px);}}
+@media (prefers-reduced-motion:reduce){.luna.hop .pet{animation:none;}}
 </style>
 </head>
 <body id="top">
@@ -249,7 +256,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
   <p class="title" aria-label="Archive"><span style="--i:0">A</span><span style="--i:1">r</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">i</span><span style="--i:5">v</span><span style="--i:6">e</span></p>
   <p class="sub">Photographs, designs and more</p>
   <button class="btn start" id="open" type="button"><span class="blink">Press start</span></button>
-  <div class="luna"><p class="says">hey, I'm Luna</p><svg class="cat walking" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg><svg class="cat sitting" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"></svg></div>
+  <div class="luna"><p class="says">hey, I'm Luna</p><svg class="cat walking" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg><button type="button" class="pet" aria-label="Pet Luna"><svg class="cat sitting" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"></svg></button></div>
   <div class="ground" aria-hidden="true"></div>
 </div>
 
@@ -598,7 +605,9 @@ function show(index) {
   viewer.classList.remove("is-error");
   viewerNote.hidden = true;
   viewerNote.textContent = "";
-  counter.textContent = (current + 1) + " / " + total;
+  const tile = [...document.querySelectorAll(".group img")].find(img => img.getAttribute("src") === item.thumb);
+  const series = tile ? tile.closest(".group").dataset.name : "";
+  counter.textContent = (current + 1) + " / " + total + (series ? " · " + series : "");
   if (originalLink) originalLink.href = item.display;
   const text = item.caption || (item.described ? item.alt : "");
   caption.textContent = text;
@@ -1049,6 +1058,7 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
   groups.forEach(([name, count]) => {
     const section = document.createElement("section");
     section.className = "group";
+    section.dataset.name = name;
     const title = document.createElement("h3");
     title.textContent = name + " " + String(count).padStart(2, "0");
     const inner = document.createElement("div");
@@ -1114,6 +1124,32 @@ Object.entries({"nature": [["Luna", 6], ["Forest", 12], ["Sky", 7]], "streets": 
   const designs = document.querySelector("#designs .sheet-body");
   designs.querySelector(".hook").insertAdjacentHTML("afterbegin", symbol("Designs"));
   designs.append(pal("Designs"));
+})();
+</script>
+<script>
+/* Back-to-top button, and Luna on the cover reacts when petted. */
+(function () {
+  const top = document.createElement("button");
+  top.type = "button";
+  top.className = "btn to-top";
+  top.textContent = "▲ TOP";
+  top.hidden = true;
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }));
+  document.body.append(top);
+  addEventListener("scroll", () => { top.hidden = scrollY < 600; }, { passive: true });
+
+  const luna = document.querySelector(".luna"), bubble = luna.querySelector(".says");
+  const lines = ["hey, I'm Luna", "meow", "check out Nature", "six photos of me in there", "ok, one more pet"];
+  let n = 0;
+  luna.querySelector(".pet").addEventListener("click", () => {
+    n = (n + 1) % lines.length;
+    bubble.textContent = lines[n];
+    luna.classList.remove("hop");
+    void luna.offsetWidth;
+    luna.classList.add("hop");
+  });
+  // Stop the hop from being mistaken for, or replayed with, the walk-in.
+  luna.querySelector(".pet").addEventListener("animationend", e => { e.stopPropagation(); luna.classList.remove("hop"); });
 })();
 </script>
 <script>
