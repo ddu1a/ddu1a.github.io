@@ -183,7 +183,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
   .index{gap:18px;padding-bottom:20px;}
   .index>.menu{margin-top:140px;}
   .index>.hint{margin-bottom:150px;}
-  .cam:nth-child(n+5){display:none;}
+  .cam:nth-child(n+7){display:none;}
   .cam b{font-size:11px;}
 }
 /* two theme colours, with a detector-style glitch */
@@ -325,7 +325,7 @@ a,button,.btn{cursor:var(--c-hand),pointer;}
     <div class="sheet-body">
       <div class="dialog box">
         <p class="lead" data-type>I photograph the moment you didn't know you'd want to keep.</p>
-        <p class="about-note" data-type>Hey, I'm duaa — a 23-year-old girl with a master's degree in telecommunication engineering. I love photography, and I doodle designs every now and then. So here's a small archive of what I do.</p>
+        <p class="about-note" data-type>Hey, I'm duaa — a 23-year-old girl from Tetouan, Morocco, with a master's degree in telecommunication engineering. I love photography, and I doodle designs every now and then. So here's a small archive of what I do.</p>
       </div>
       <p class="contact"><a class="btn" href="https://www.instagram.com/ddu1a/" target="_blank" rel="noopener">instagram.com/ddu1a</a></p>
     </div>
@@ -941,16 +941,16 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   const inside = {"thumbs/nature-pigeons.webp": "pigeons", "thumbs/streets-IMG_8118.webp": "taxi", "thumbs/streets-IMG_3893.webp": "bus", "thumbs/nature-PB070533.webp": "sunset", "thumbs/streets-IMG_8845.webp": "lights", "thumbs/nature-P3110615.webp": "cat", "thumbs/nature-IMG_6743.webp": "sea", "thumbs/streets-IMG_6743.webp": "sea", "thumbs/architecture-IMG_0124.webp": "alley", "thumbs/architecture-IMG_0121.webp": "rugs", "thumbs/streets-PC240636.webp": "fishing", "thumbs/streets-PC240635.webp": "mountain", "thumbs/streets-PC240634.webp": "restaurant", "thumbs/nature-IMG_5485.webp": "cat", "thumbs/nature-8_-_Copy.webp": "cat", "thumbs/nature-9_-_Copy.webp": "cat", "thumbs/nature-10_-_Copy.webp": "pigeon", "thumbs/nature-11_-_Copy.webp": "cat", "thumbs/nature-2_-_Copy.webp": "ducks", "thumbs/nature-3_-_Copy.webp": "bird", "thumbs/nature-14_-_Copy.webp": "sunset", "thumbs/nature-15_-_Copy.webp": "sunset", "thumbs/nature-16_-_Copy.webp": "cat", "thumbs/nature-PB150582.webp": "moon", "thumbs/nature-P4030098.webp": "blossom", "thumbs/nature-P4030038.webp": "goat", "thumbs/nature-P4030057.webp": "waterfall", "thumbs/nature-P4030073.webp": "trees", "thumbs/nature-P4030079.webp": "sky", "thumbs/nature-P4030083.webp": "hill", "thumbs/nature-P4030086.webp": "tree", "thumbs/nature-IMG_9850.webp": "flower", "thumbs/nature-IMG_9862.webp": "lichen", "thumbs/nature-IMG_9805.webp": "mushrooms", "thumbs/nature-IMG_9788.webp": "waterfall", "thumbs/streets-P4050106.webp": "headlights", "thumbs/streets-IMG_7760.webp": "streetlamp", "thumbs/streets-IMG_7866.webp": "traffic", "thumbs/streets-IMG_6959.webp": "petrol", "thumbs/streets-IMG_6406.webp": "streetlamp", "thumbs/streets-IMG_6437.webp": "road", "thumbs/streets-IMG_9568_-_Copy.webp": "streetlamp", "thumbs/streets-IMG_9117_-_Copy.webp": "horses", "thumbs/streets-IMG_9128_-_Copy.webp": "palms", "thumbs/streets-IMG_9399.webp": "sea", "thumbs/streets-IMG_9408_-_Copy.webp": "sea", "thumbs/streets-PC240652_1.webp": "boats", "thumbs/streets-PC240644_1.webp": "cat", "thumbs/streets-PC240625_1.webp": "boat", "thumbs/architecture-IMG_9065.webp": "window", "thumbs/architecture-af81a961-33fa-43b6-bc81-cd7b64d24b18_-_Copy__2_.webp": "building", "thumbs/architecture-ed0cc41c-a56e-4a27-9d28-00cf1bf413a3_-_Copy.webp": "alley", "thumbs/architecture-IMG_9629_-_Copy.webp": "building", "thumbs/architecture-b3188397-36de-4730-b300-3c5721e62512.webp": "building", "thumbs/architecture-22cddfee-60f4-498b-b780-a2fde6e4fe50.webp": "balcony", "thumbs/architecture-IMG_7864.webp": "statue", "thumbs/architecture-IMG_7863.webp": "church", "thumbs/architecture-IMG_7893_-_Copy.webp": "church", "thumbs/architecture-IMG_8236_-_Copy.webp": "church", "thumbs/architecture-IMG_0097.webp": "mosaic", "thumbs/architecture-IMG_0145.webp": "archway", "thumbs/architecture-IMG_0153.webp": "courtyard", "thumbs/architecture-IMG_0059.webp": "alley", "thumbs/architecture-P2080414.webp": "tower", "thumbs/architecture-IMG_0068_straightened.webp": "ceiling", "thumbs/architecture-IMG_0087.webp": "alley", "thumbs/designs-stamp02.webp": "stamp", "thumbs/designs-eid.webp": "ram", "thumbs/designs-IMG_9408.webp": "poster", "thumbs/designs-luna-Recovered.webp": "cats", "thumbs/designs-P1010203-Recovered-Recovered-Recovered-Recovered.webp": "pigeons", "thumbs/designs-postcard01.webp": "postcard", "thumbs/designs-stamp01.webp": "stamp"};
   const layer = document.createElement("div");
   layer.className = "cams";
-  // Two photos from each category, a different pair on each visit.
+  // Three photos from each category, a different set on each visit.
   const picks = [];
   categories.forEach(cat => {
     const pool = items.filter(it => it.id.startsWith(cat.id + "-"));
-    for (let i = 0; i < 2 && pool.length; i++) {
+    for (let i = 0; i < 3 && pool.length; i++) {
       picks.push({ cat: cat.id, item: pool.splice(Math.floor(Math.random() * pool.length), 1)[0] });
     }
   });
   // Deal them out so each side gets a mix.
-  [0, 2, 4, 6, 1, 3, 5, 7].map(i => picks[i]).filter(Boolean).forEach((pick, i) => {
+  [0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 11].map(i => picks[i]).filter(Boolean).forEach((pick, i) => {
     const a = document.createElement("a");
     a.className = "cam";
     a.href = "#photo=" + encodeURIComponent(pick.item.id);
@@ -985,21 +985,20 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   // Each box gets its own patch beside the menu table, so it never covers it.
   function patch(i, W, H, narrow) {
     if (narrow) {
-      // Two boxes above the menu table and two below it.
+      // Three boxes above the menu table and three below it.
       const top = layer.getBoundingClientRect().top;
       const at = sel => index.querySelector(sel).getBoundingClientRect();
-      const y = i < 2 ? at(".title").bottom - top + 8 : at(".hint").bottom - top + 8;
-      const h = i < 2 ? at(".menu").top - top - 8 - y : H - y;
-      return { x: (i % 2) * W / 2, y, w: W / 2, h };
+      const y = i < 3 ? at(".title").bottom - top + 8 : at(".hint").bottom - top + 8;
+      const h = i < 3 ? at(".menu").top - top - 8 - y : H - y;
+      return { x: (i % 3) * W / 3, y, w: W / 3, h };
     }
     const menu = index.querySelector(".menu").getBoundingClientRect();
     const box = layer.getBoundingClientRect();
-    const left = menu.left - box.left - 20, right = menu.right - box.left + 20;
+    const title = index.querySelector(".title").getBoundingClientRect();
+    const left = Math.min(menu.left, title.left) - box.left - 20, right = Math.max(menu.right, title.right) - box.left + 20;
     const reach = Math.min(left, W - right, 380);
-    const top = Math.max(0, menu.top - box.top - 40);
-    const height = Math.min(H - top, menu.height + 140);
-    const onRight = i % 2, col = Math.floor(i / 2) % 2, row = Math.floor(i / 4);
-    return { x: (onRight ? right : left - reach) + col * reach / 2, y: top + row * height / 2, w: reach / 2, h: height / 2 };
+        const onRight = i % 2, col = Math.floor(i / 2) % 2, row = Math.floor(i / 4), height = H / 3;
+    return { x: (onRight ? right : left - reach) + col * reach / 2, y: row * height, w: reach / 2, h: height };
   }
 
   let last = 0;
@@ -1011,7 +1010,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     if (!W || !H) return; // the menu is not on screen
     const narrow = window.innerWidth < 900;
     walkers.forEach((k, i) => {
-      if (narrow && i > 3) return;
+      if (narrow && i > 5) return;
       let jx = 0, jy = 0, grow = 0;
       const area = patch(i, W, H, narrow);
       const ratio = k.img.getAttribute("height") / k.img.getAttribute("width");
