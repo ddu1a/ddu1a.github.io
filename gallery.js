@@ -1,0 +1,860 @@
+/* ───────────────────────────────────────────────────────────────────────
+   GENERATED from photos.json by build.js — edit photos.json, not this list.
+   Add your own alt / caption text there, then run: node build.js
+   ─────────────────────────────────────────────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+function replaceHash(hash) {
+  try { history.replaceState(null, "", hash); } catch (e) {}
+}
+
+/* Flatten all photos into items while maintaining global index and stable IDs */
+const items = [];
+const genericAlt = /^(nature|streets|architecture|designs)( photograph)?$/i;
+const photoSlug = s => String(s).replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "_").toLowerCase();
+const usedIds = new Set();
+categories.forEach(cat => {
+  cat.photos.forEach(entry => {
+    const rawSrc = entry.src || "";
+    const alt = entry.alt || "Photograph";
+    const caption = entry.caption || "";
+    const described = !!caption || (!!alt && !genericAlt.test(alt.trim()));
+    let id = entry.id || cat.id + "-" + photoSlug(rawSrc.trim());
+    while (usedIds.has(id)) id += "-";
+    usedIds.add(id);
+    items.push({
+      id,
+      src: rawSrc.trim(),
+      display: (entry.display || entry.src || "").trim(),
+      thumb: (entry.thumb || entry.src || "").trim(),
+      w: entry.w || 0,
+      h: entry.h || 0,
+      alt, caption, described
+    });
+  });
+});
+
+/* Show the photo count on each folder tab and each index stack link. */
+categories.forEach(cat => {
+  const countText = String(cat.photos.length).padStart(2, "0");
+  const folder = $(cat.id);
+  const tab = folder && folder.querySelector(".folder-tab");
+  if (tab && !tab.querySelector(".tab-count")) {
+    const count = document.createElement("span");
+    count.className = "tab-count";
+    count.textContent = countText;
+    tab.append(count);
+  }
+  const link = document.querySelector('.stack a[href="#' + cat.id + '"] .tab');
+  if (link && !link.querySelector(".tab-count")) {
+    const count = document.createElement("span");
+    count.className = "tab-count";
+    count.textContent = countText;
+    link.append(count);
+  }
+});
+
+/* ── Build the gallery ──────────────────────────────────────────────── */
+const viewer = $("viewer");
+const stage = $("stage");
+const big = $("big");
+const counter = $("counter");
+const caption = $("caption");
+const viewerNote = $("viewerNote");
+const originalLink = $("original");
+const prevBtn = $("prev");
+const nextBtn = $("next");
+
+let globalIndex = 0;
+categories.forEach(cat => {
+  const grid = $("grid-" + cat.id);
+  if (!grid) return;
+
+  if (!cat.photos.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No photos in this section yet.";
+    grid.append(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  cat.photos.forEach(item => {
+    const currentIndex = globalIndex++;
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "tile";
+    tile.dataset.photo = items[currentIndex].id;
+    tile.setAttribute("aria-haspopup", "dialog");
+    tile.setAttribute("aria-label", "Open photo " + (currentIndex + 1) + " of " + items.length + ": " + (item.alt || ""));
+
+    const img = document.createElement("img");
+    img.alt = item.alt;
+    img.loading = currentIndex < 2 ? "eager" : "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+    if (item.w && item.h) { img.width = item.w; img.height = item.h; }
+
+    let failed = false;
+    let triedFull = false;
+    const markMissing = () => {
+      if (failed) return;
+      failed = true;
+      tile.classList.add("is-broken");
+      tile.disabled = true;
+      tile.setAttribute("aria-label", "Missing image: " + item.src);
+
+      const ph = document.createElement("div");
+      ph.className = "missing";
+      ph.setAttribute("role", "img");
+      ph.setAttribute("aria-label", "Missing image: " + item.src);
+      const tag = document.createElement("span");
+      tag.className = "missing-tag";
+      tag.textContent = "missing";
+      const name = document.createElement("span");
+      name.className = "missing-name";
+      name.textContent = item.src;
+      ph.append(tag, name);
+      tile.replaceChildren(ph);
+    };
+
+    img.addEventListener("load", () => img.classList.add("is-loaded"));
+    img.addEventListener("error", () => {
+      // If a thumbnail is missing, fall back to the full-size original once.
+      if (!triedFull && item.thumb !== item.display) {
+        triedFull = true;
+        img.src = item.display;
+      } else {
+        markMissing();
+      }
+    });
+    img.src = item.thumb || item.src;
+    if (img.complete) {
+      if (img.naturalWidth > 0) img.classList.add("is-loaded");
+      else if (item.thumb !== item.display) {
+        triedFull = true;
+        img.src = item.display;
+      } else markMissing();
+    }
+
+    const shot = document.createElement("span");
+    shot.className = "shot";
+    shot.append(img);
+    tile.append(shot);
+    tile.addEventListener("click", () => openViewer(currentIndex));
+    fragment.append(tile);
+  });
+  grid.append(fragment);
+});
+
+/* ── Lightbox ───────────────────────────────────────────────────────── */
+let current = 0;
+let loadToken = 0;
+
+function preloadAround() {
+  if (items.length < 2) return;
+  [-1, 1].forEach(offset => {
+    const item = items[(current + offset + items.length) % items.length];
+    const pre = new Image();
+    pre.src = item.display;
+  });
+}
+
+function show(index) {
+  const total = items.length;
+  if (!total) return;
+  current = ((index % total) + total) % total;
+  const item = items[current];
+  const token = ++loadToken;
+
+  viewer.classList.add("is-loading");
+  viewer.classList.remove("is-error");
+  viewerNote.hidden = true;
+  viewerNote.textContent = "";
+  const tile = [...document.querySelectorAll(".group img")].find(img => img.getAttribute("src") === item.thumb);
+  const series = tile ? tile.closest(".group").dataset.name : "";
+  counter.textContent = (current + 1) + " / " + total + (series ? " · " + series : "");
+  if (originalLink) originalLink.href = item.display;
+  const text = item.caption || (item.described ? item.alt : "");
+  caption.textContent = text;
+  caption.title = text;
+  if (viewer.open) replaceHash("#photo=" + encodeURIComponent(item.id));
+
+  // Preload first, then swap, so the viewer never flashes a broken image.
+  const pre = new Image();
+  pre.decoding = "async";
+  const finish = () => {
+    if (token !== loadToken) return;
+    big.src = item.display;
+    big.alt = item.alt;
+    viewer.classList.remove("is-loading");
+    preloadAround();
+  };
+  pre.onload = () => {
+    if (token !== loadToken) return;
+    if (pre.decode) pre.decode().catch(() => {}).then(finish);
+    else finish();
+  };
+  pre.onerror = () => {
+    if (token !== loadToken) return;
+    viewer.classList.remove("is-loading");
+    viewer.classList.add("is-error");
+    viewerNote.textContent = "Image unavailable: " + item.display;
+    viewerNote.hidden = false;
+  };
+  pre.src = item.display;
+}
+
+function step(delta) {
+  if (items.length < 2) return;
+  show(current + delta);
+}
+
+let previousHash = "";
+function openViewer(index) {
+  if (!viewer.open) previousHash = location.hash;
+  root.classList.add("is-locked");
+  if (!viewer.open) big.removeAttribute("src");
+  show(index);
+  if (!viewer.open) viewer.showModal();
+  replaceHash("#photo=" + encodeURIComponent(items[current].id));
+}
+
+if (items.length < 2) {
+  prevBtn.hidden = true;
+  nextBtn.hidden = true;
+}
+
+$("close").addEventListener("click", () => viewer.close());
+prevBtn.addEventListener("click", () => step(-1));
+nextBtn.addEventListener("click", () => step(1));
+
+viewer.addEventListener("close", () => {
+  root.classList.remove("is-locked");
+  loadToken++; // ignore any preload still in flight
+  viewer.classList.remove("is-loading");
+  if (/^#(photo|p)=/.test(location.hash)) {
+    replaceHash(previousHash || location.pathname + location.search);
+  }
+});
+
+/* Deep-link to a photo with #photo=<stable-id> (legacy #p=N also works). */
+function syncFromHash() {
+  const idMatch = /^#photo=([^&]+)$/.exec(location.hash);
+  if (idMatch) {
+    const index = items.findIndex(it => it.id === decodeURIComponent(idMatch[1]));
+    if (index >= 0) {
+      if (viewer.open) show(index);
+      else openViewer(index);
+    }
+    return;
+  }
+  const match = /^#p=(\d+)$/.exec(location.hash);
+  if (!match) {
+    if (viewer.open) viewer.close();
+    return;
+  }
+  const index = Number(match[1]) - 1;
+  if (index >= 0 && index < items.length) {
+    if (viewer.open) show(index);
+    else openViewer(index);
+  }
+}
+window.addEventListener("hashchange", syncFromHash);
+if (/^#(photo|p)=/.test(location.hash)) {
+  window.addEventListener("load", syncFromHash, { once: true });
+}
+
+document.addEventListener("keydown", e => {
+  if (!viewer.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "Home" && items.length > 1) { e.preventDefault(); show(0); }
+  else if (e.key === "End" && items.length > 1) { e.preventDefault(); show(items.length - 1); }
+});
+
+/* Swipe to navigate; click/tap the empty backdrop to close. */
+let press = null;
+viewer.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  press = { id: e.pointerId, x: e.clientX, y: e.clientY, target: e.target };
+});
+viewer.addEventListener("pointerup", e => {
+  if (!press || e.pointerId !== press.id) return;
+  const start = press;
+  press = null;
+  const dx = e.clientX - start.x;
+  const dy = e.clientY - start.y;
+  if (Math.hypot(dx, dy) > 10) {
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    return;
+  }
+  if (start.target === viewer || start.target === stage) viewer.close();
+});
+viewer.addEventListener("pointercancel", () => { press = null; });
+
+/* ── Luna walks across, then sits and says hello ────────────────────── */
+(function () {
+  const dot = (x, y) => "M" + x + " " + y + "h1v1h-1z";
+  const grid = (rows, top) => rows.map((row, y) => [...row].map((c, x) => c === "#" ? dot(x, y + top) : "").join("")).join("");
+  const path = (d, name) => '<path' + (name ? ' class="' + name + '"' : "") + ' d="' + d + '"/>';
+
+  const walkBody = ["................","..........#...#.","..........##.##.",".#........#####.","#.........#.#.#.","#.........#####.",".#.......####...",".###########....","..##########....","..##########...."];
+  const legs = [["..#.#....#.#....",".#...#..#...#..."], ["...##.....##....","...##.....##...."]];
+  document.querySelector(".walking").innerHTML = path(grid(walkBody, 0)) + legs.map((l, i) => path(grid(l, 10), "f" + (i + 1))).join("");
+
+  const sitBody = ["..#.....#.......","..##...##.......","..#######.......","..#.###.#.......","..#######.......","...##.##........","....###.........","...#####........","..#######.......",".########.......",".#########......",".#########......",".##.###.##......",".##.###.##......"];
+  // Two tail positions, drawn over the right side of the body.
+  const tails = [{ 7: [13], 8: [13], 9: [12], 10: [12], 11: [11], 12: [10, 11] }, { 9: [14], 10: [13, 14], 11: [12], 12: [10, 11] }];
+  const tail = t => Object.entries(t).map(([y, xs]) => xs.map(x => dot(x, y)).join("")).join("");
+  document.querySelector(".sitting").innerHTML = path(grid(sitBody, 0)) + tails.map((t, i) => path(tail(t), "f" + (i + 1))).join("");
+
+  // She sits once the walk ends, and starts over each time the title screen reopens.
+  const luna = document.querySelector(".luna");
+  const stroll = state => e => { if (e.animationName === "stroll") luna.classList.toggle("sat", state); };
+  luna.addEventListener("animationstart", stroll(false));
+  luna.addEventListener("animationend", stroll(true));
+})();
+
+/* ── Screen wipe ────────────────────────────────────────────────────── */
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+function wipe(middle) {
+  if (calm.matches) { middle(); return; }
+  const w = document.querySelector(".wipe");
+  w.classList.remove("go");
+  void w.offsetWidth;
+  w.classList.add("go");
+  setTimeout(middle, 300);
+}
+
+/* ── Title screen ───────────────────────────────────────────────────── */
+(function () {
+  const btn = $("open"), page = $("page"), hud = document.querySelector(".hud");
+  let opening = false;
+  const show = () => {
+    opening = false;
+    root.classList.add("has-cover", "is-locked");
+    page.inert = true;
+    btn.focus({ preventScroll: true });
+  };
+  const open = () => {
+    if (opening || !root.classList.contains("has-cover")) return;
+    opening = true;
+    wipe(() => {
+      try { sessionStorage.setItem("coverSeen", "1"); } catch (e) {}
+      root.classList.remove("has-cover", "is-locked");
+      page.inert = false;
+    });
+  };
+  btn.addEventListener("click", open);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") open(); });
+  // The star and name in the top bar go back to the title screen.
+  hud.addEventListener("click", e => {
+    e.preventDefault();
+    wipe(() => {
+      // Put the menu behind the title screen, ready for "Press start".
+      location.hash = "top";
+      show();
+    });
+  });
+  if (root.classList.contains("has-cover")) show();
+})();
+
+/* ── About text types itself, like a game dialog ────────────────────── */
+let typing = 0;
+function type() {
+  const parts = [...document.querySelectorAll("[data-type]")];
+  parts.forEach(p => { if (!p.dataset.full) p.dataset.full = p.textContent; });
+  clearInterval(typing);
+  if (calm.matches) return;
+  const total = parts.reduce((n, p) => n + p.dataset.full.length, 0);
+  let shownChars = 0;
+  const draw = () => {
+    let left = shownChars;
+    parts.forEach(p => {
+      const full = p.dataset.full, n = Math.max(0, Math.min(left, full.length));
+      const rest = document.createElement("span");
+      rest.className = "ghost";
+      rest.textContent = full.slice(n);
+      p.replaceChildren(full.slice(0, n), rest);
+      left -= full.length;
+    });
+  };
+  draw();
+  typing = setInterval(() => { shownChars += 2; draw(); if (shownChars >= total) clearInterval(typing); }, 35);
+}
+
+/* ── Pages: the index, each folder and About are shown one at a time ── */
+(function () {
+  const index = document.querySelector(".index"), work = $("work"), about = $("about");
+  const names = categories.map(c => c.id);
+  let shown = "";
+  function pageFor(hash) {
+    const h = hash.slice(1);
+    const photoId = /^photo=([^&]+)$/.exec(h);
+    const photo = /^p=(\d+)$/.exec(h);
+    if (photoId || photo) {
+      if (shown) return shown;          // the viewer opens over the current page
+      let n = photoId ? items.findIndex(it => it.id === decodeURIComponent(photoId[1])) + 1 : Number(photo[1]);
+      if (n < 1) return "top";
+      const cat = categories.find(c => (n -= c.photos.length) <= 0);
+      return cat ? cat.id : "top";
+    }
+    return names.includes(h) || h === "about" ? h : "top";
+  }
+  function swap() {
+    index.hidden = shown !== "top";
+    about.hidden = shown !== "about";
+    work.hidden = !names.includes(shown);
+    names.forEach(id => { $(id).hidden = id !== shown; });
+    window.scrollTo(0, 0);
+    if (shown === "about") type();
+  }
+  function route() {
+    const next = pageFor(location.hash);
+    if (next === shown) return;
+    const first = !shown;
+    shown = next;
+    if (first) swap(); else wipe(swap);
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+  route();
+})();
+
+/* ── Menu arrows, photo pop-in, photo arrival ───────────────────────── */
+(function () {
+  const links = [...document.querySelectorAll(".menu a")];
+  document.addEventListener("keydown", e => {
+    if (document.querySelector(".index").hidden || root.classList.contains("has-cover") || viewer.open) return;
+    const move = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (!move) return;
+    e.preventDefault();
+    const at = links.indexOf(document.activeElement);
+    links[at < 0 ? 0 : (at + move + links.length) % links.length].focus();
+  });
+  if ("IntersectionObserver" in window) {
+    root.classList.add("reveal");
+    const seer = new IntersectionObserver(found => found.filter(f => f.isIntersecting).forEach((f, i) => {
+      f.target.style.animationDelay = Math.min(i, 8) * 80 + "ms";
+      f.target.classList.add("in");
+      seer.unobserve(f.target);
+      // Drop the animation when it ends so the hover lift can apply.
+      f.target.addEventListener("animationend", () => { f.target.classList.remove("in"); f.target.style.opacity = 1; }, { once: true });
+    }));
+    document.querySelectorAll(".tile").forEach(t => seer.observe(t));
+  }
+  big.addEventListener("load", () => {
+    big.classList.remove("arrive");
+    void big.offsetWidth;
+    big.classList.add("arrive");
+  });
+})();
+
+/* ── Theme ──────────────────────────────────────────────────────────── */
+(function () {
+  const btns = document.querySelectorAll(".theme-toggle"), meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  function apply(light) {
+    root.classList.toggle("light", light);
+    btns.forEach(btn => {
+      btn.textContent = light ? "Light" : "Dark";
+      btn.setAttribute("aria-label", "Switch to " + (light ? "dark" : "light") + " mode");
+    });
+    if (meta) meta.content = light ? "#cbdc9b" : "#142017";
+  }
+  apply(root.classList.contains("light"));
+  btns.forEach(btn => btn.addEventListener("click", () => {
+    const light = !root.classList.contains("light");
+    apply(light);
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+  }));
+  if (media.addEventListener) media.addEventListener("change", e => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) apply(e.matches);
+  });
+})();
+
+const yearEl = $("year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+;
+/* Photos on the menu, drifting in tracking-style boxes. The scores are decoration. */
+(function () {
+  // What is in each photo, shown on its box.
+  const layer = document.createElement("div");
+  layer.className = "cams";
+  // Three photos from each category, a different set on each visit.
+  const picks = [];
+  categories.forEach(cat => {
+    const pool = items.filter(it => it.id.startsWith(cat.id + "-"));
+    for (let i = 0; i < 3 && pool.length; i++) {
+      picks.push({ cat: cat.id, item: pool.splice(Math.floor(Math.random() * pool.length), 1)[0] });
+    }
+  });
+  // Deal them out so each side gets a mix.
+  [0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 11].map(i => picks[i]).filter(Boolean).forEach((pick, i) => {
+    const a = document.createElement("a");
+    a.className = "cam";
+    a.href = "#photo=" + encodeURIComponent(pick.item.id);
+    a.setAttribute("aria-label", "Open a photo from " + pick.cat);
+        const tag = document.createElement("b");
+    tag.textContent = (inside[pick.item.thumb] || pick.cat) + " 0." + (52 + Math.floor(Math.random() * 45));
+    const img = document.createElement("img");
+    img.src = pick.item.thumb;
+    img.alt = "";
+    img.width = pick.item.w;
+    img.height = pick.item.h;
+    const pic = document.createElement("span");
+    pic.className = "pic";
+    pic.append(img);
+    a.append(tag, pic);
+    layer.append(a);
+  });
+  const index = document.querySelector(".index");
+  index.append(layer);
+
+  // Every box starts somewhere random and wanders, changing course now and then.
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const walkers = [...layer.children].map(el => {
+    const angle = rand(0, Math.PI * 2);
+    return { el, tag: el.querySelector("b"), img: el.querySelector("img"), x: null, y: 0, angle,
+             speed: rand(22, 55), name: el.querySelector("b").textContent.split(" ")[0], score: "0.80", wait: 0, size: rand(0.75, 1.15), turn: rand(1, 4), held: false };
+  });
+  walkers.forEach(k => ["pointerenter", "focus"].forEach(n => k.el.addEventListener(n, () => k.held = true)));
+  walkers.forEach(k => ["pointerleave", "blur"].forEach(n => k.el.addEventListener(n, () => k.held = false)));
+
+  // Each box gets its own patch beside the menu table, so it never covers it.
+  function patch(i, W, H, narrow) {
+    if (narrow) {
+      // Three boxes above the menu table and three below it.
+      const top = layer.getBoundingClientRect().top;
+      const at = sel => index.querySelector(sel).getBoundingClientRect();
+      const y = i < 3 ? at(".title").bottom - top + 8 : at(".hint").bottom - top + 8;
+      const h = i < 3 ? at(".menu").top - top - 8 - y : H - y;
+      return { x: (i % 3) * W / 3, y, w: W / 3, h };
+    }
+    const menu = index.querySelector(".menu").getBoundingClientRect();
+    const box = layer.getBoundingClientRect();
+    const title = index.querySelector(".title").getBoundingClientRect();
+    const left = Math.min(menu.left, title.left) - box.left - 20, right = Math.max(menu.right, title.right) - box.left + 20;
+    const reach = Math.min(left, W - right, 380);
+        const onRight = i % 2, col = Math.floor(i / 2) % 2, row = Math.floor(i / 4), height = H / 3;
+    return { x: (onRight ? right : left - reach) + col * reach / 2, y: row * height, w: reach / 2, h: height };
+  }
+
+  let last = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000 || 0, 0.05);
+    last = now;
+    const W = layer.clientWidth, H = layer.clientHeight;
+    if (!W || !H) return; // the menu is not on screen
+    const narrow = window.innerWidth < 900;
+    walkers.forEach((k, i) => {
+      if (narrow && i > 5) return;
+      let jx = 0, jy = 0, grow = 0;
+      const area = patch(i, W, H, narrow);
+      const ratio = k.img.getAttribute("height") / k.img.getAttribute("width");
+      // Fit the box inside its patch, leaving room for the label and some movement.
+      const w = Math.max(40, Math.min(150 * k.size, area.w - 24, (area.h - 48) / ratio));
+            const maxX = Math.max(0, area.w - w - 6), maxY = Math.max(0, area.h - w * ratio - 34);
+      if (k.x === null) { k.x = rand(0, maxX); k.y = rand(0, maxY); }
+      if (!k.held && !still.matches) {
+        k.turn -= dt;
+        if (k.turn < 0) {
+          k.turn = rand(1.5, 4.5);
+          k.angle += rand(-1.3, 1.3);
+                  }
+        k.x += Math.cos(k.angle) * k.speed * dt;
+        k.y += Math.sin(k.angle) * k.speed * dt;
+        if (k.x < 0 || k.x > maxX) k.angle = Math.PI - k.angle;
+        if (k.y < 0 || k.y > maxY) k.angle = -k.angle;
+      }
+      k.x = Math.min(maxX, Math.max(0, k.x));
+      k.y = Math.min(maxY, Math.max(0, k.y));
+      k.wait -= dt;
+      if (k.wait > 0) return; // redraw in uneven steps, like a video feed
+      k.wait = k.held || still.matches ? 0 : rand(0.07, 0.16);
+      const live = !k.held && !still.matches;
+      if (live) { jx = rand(-2.5, 2.5); jy = rand(-2.5, 2.5); grow = rand(-4, 4); }
+      if (live && Math.random() < 0.05) { jx += rand(-10, 10); grow += rand(-12, 8); }
+      k.el.classList.toggle("lost", live && Math.random() < 0.02);
+      k.el.classList.toggle("tear", live && Math.random() < 0.05);
+      k.el.classList.toggle("ghost", live && Math.random() < 0.06);
+      if (live && Math.random() < 0.2) k.score = rand(0.27, 0.96).toFixed(2);
+      // Now and then the "detector" gets it wrong for one step.
+      const wrong = live && Math.random() < 0.025;
+      k.tag.textContent = (wrong ? ["bird", "person", "cat", "boat"][Math.floor(Math.random() * 4)] : k.name) + " " + k.score;
+      k.el.style.width = (w + grow) + "px";
+      k.el.style.transform = "translate(" + (area.x + 3 + k.x + jx) + "px," + (area.y + 26 + k.y + jy) + "px)";
+    });
+  }
+  requestAnimationFrame(frame);
+})();
+;
+/* One line in duaa's voice under each series title. */
+const hooks = {
+  Luna: "My favourite model never holds a pose.",
+  Forest: "I slow down here, and small things start to show.",
+  Sky: "I look up, because it never does the same thing twice.",
+  Sea: "Where I go when I want everything to be quiet.",
+  Town: "Ordinary corners, caught when the light makes them new.",
+  Night: "The day ends, and the city switches its colours on.",
+  Spanish: "Balconies and windows that still remember another time.",
+  Church: "Discovering the inside of the Iglesia de Nuestra Señora de las Victorias.",
+  Mosque: "Patterns that ask you to stand still and look closer.",
+  Medina: "Home is in the narrow alleys and the colours hung above them.",
+  Designs: "When a photo has more to say, I draw around it."
+};
+document.querySelector("#designs .hook").textContent = hooks.Designs;
+/* Split section grids into named groups (same order as the photo list). */
+Object.entries({"nature": [["Luna", 7], ["Forest", 15], ["Sky", 8]], "streets": [["Sea", 9], ["Town", 6], ["Night", 6]], "architecture": [["Spanish", 7], ["Church", 4], ["Mosque", 4], ["Medina", 4]]}).forEach(([id, groups]) => {
+  const grid = document.getElementById("grid-" + id);
+  const tiles = [...grid.querySelectorAll(".tile")];
+  const jump = document.createElement("div");
+  jump.className = "jump";
+  grid.append(jump);
+  let start = 0;
+  groups.forEach(([name, count]) => {
+    const section = document.createElement("section");
+    section.className = "group";
+    section.dataset.name = name;
+    const title = document.createElement("h3");
+    title.textContent = name + " " + String(count).padStart(2, "0");
+    const inner = document.createElement("div");
+    inner.className = "grid";
+    inner.append(...tiles.slice(start, start += count));
+    const hook = document.createElement("p");
+    hook.className = "hook";
+    hook.textContent = hooks[name];
+    section.append(title, hook, inner);
+    grid.append(section);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = name;
+    button.addEventListener("click", () => section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    jump.append(button);
+  });
+});
+;
+/* Pixel symbols, a tappable Luna under each series. */
+(function () {
+  const art = {
+    Luna: ["....##...##....","...####.####...","...####.####...",".##.##...##.##.","####.......####","####.#####.####",".##.#######.##.","....#######....","...#########...","...#########...","...#########...","....###.###...."],
+    Forest: [".....###","...#####","..###.##",".###.###",".##.###.",".#.###..","..###...",".#......"],
+    Sky: ["........","...##...","..####..",".######.",".#######","########","########","........"],
+    Sea: ["........",".##.....","#..#...#","....###.",".##.....","#..#...#","....###.","........"],
+    Town: ["...##...","..####..",".######.","########",".#.##.#.",".######.",".##..##.",".##..##."],
+    Night: ["..###...",".###....","###.....","###.....","###.....","####...#",".######.","..####.."],
+    Spanish: ["..####..",".#.##.#.","#..##..#","########","#..##..#","#..##..#","########","########"],
+    Church: ["...##...","...##...",".######.",".######.","...##...","...##...","...##...","...##..."],
+    Mosque: ["...##...",".#.##.#.","..####..","###..###","###..###","..####..",".#.##.#.","...##..."],
+    Medina: ["..####..",".######.","###..###","##....##","##....##","###..###",".##..##.",".##..##."],
+    Designs: ["......##",".....###","....###.","...###..","..###...",".###....","##......","#......."]
+  };
+  const says = {
+    Luna: "this is my best side.", Forest: "I smell leaves.", Sky: "was that a bird?", Sea: "nice view. too wet.",
+    Town: "I know these streets.", Night: "my favourite hour.", Spanish: "that balcony looks comfy.",
+    Church: "shh, listen to the echo.", Mosque: "count the little stars.", Medina: "follow me, I know a shortcut.",
+    Designs: "can I be on a stamp?"
+  };
+  const symbol = name => '<svg class="sym" viewBox="0 0 ' + art[name][0].length + " " + art[name].length + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' +
+    art[name].map((row, y) => [...row].map((c, x) => c === "#" ? "M" + x + " " + y + "h1v1h-1z" : "").join("")).join("") + '"/></svg>';
+  const sitting = document.querySelector(".sitting").innerHTML;
+
+  function pal(name) {
+    const box = document.createElement("div");
+    box.className = "pal";
+    box.innerHTML = '<p aria-live="polite"></p><button type="button" aria-label="Say hello to Luna"><svg class="cat sitting-pal" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">' + sitting + "</svg></button>";
+    const line = box.querySelector("p");
+    box.querySelector("button").addEventListener("click", () => {
+      line.innerHTML = line.firstChild ? "" : "<span></span>";
+      if (line.firstChild) line.firstChild.textContent = says[name];
+    });
+    return box;
+  }
+
+  document.querySelectorAll(".group").forEach(section => {
+    const title = section.querySelector("h3"), name = title.textContent.split(" ")[0];
+    title.insertAdjacentHTML("afterbegin", symbol(name));
+    section.append(pal(name));
+  });
+  const designs = document.querySelector("#designs .sheet-body");
+  designs.querySelector(".hook").insertAdjacentHTML("afterbegin", symbol("Designs"));
+  designs.append(pal("Designs"));
+})();
+;
+/* Back-to-top button, and Luna on the cover reacts when petted. */
+(function () {
+  const top = document.createElement("button");
+  top.type = "button";
+  top.className = "btn to-top";
+  top.textContent = "▲ TOP";
+  top.hidden = true;
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }));
+  document.body.append(top);
+  addEventListener("scroll", () => { top.hidden = scrollY < 600; }, { passive: true });
+
+  const luna = document.querySelector(".luna"), bubble = luna.querySelector(".says");
+  const lines = ["hey, I'm Luna", "meow", "check out Nature", "go see my photos in there", "ok, one more pet"];
+  let n = 0;
+  luna.querySelector(".pet").addEventListener("click", () => {
+    n = (n + 1) % lines.length;
+    bubble.textContent = lines[n];
+    luna.classList.remove("hop");
+    void luna.offsetWidth;
+    luna.classList.add("hop");
+  });
+  // Stop the hop from being mistaken for, or replayed with, the walk-in.
+  luna.querySelector(".pet").addEventListener("animationend", e => { e.stopPropagation(); luna.classList.remove("hop"); });
+})();
+;
+/* Secret code: up up down down left right left right (arrow keys, or swipes on the cover). */
+(function () {
+  const code = ["Up", "Up", "Down", "Down", "Left", "Right", "Left", "Right"];
+  let recent = [], start = null, timer = 0;
+  const store = on => { try { localStorage.setItem("sepia", on ? "1" : ""); } catch (e) {} };
+  try { if (localStorage.getItem("sepia")) root.classList.add("sepia"); } catch (e) {}
+  function say(text) {
+    document.querySelectorAll(".secret").forEach(el => el.remove());
+    const note = document.createElement("p");
+    note.className = "secret";
+    note.setAttribute("role", "status");
+    note.textContent = text;
+    document.body.append(note);
+    clearTimeout(timer);
+    timer = setTimeout(() => note.remove(), 1800);
+  }
+  function press(move) {
+    recent = [...recent, move].slice(-code.length);
+    if (recent.join() !== code.join()) return;
+    recent = [];
+    const on = root.classList.toggle("sepia");
+    store(on);
+    say(on ? "★ sepia paper unlocked ★" : "back to green");
+  }
+  document.addEventListener("keydown", e => { if (!viewer.open && e.key.startsWith("Arrow")) press(e.key.slice(5)); });
+  const cover = document.getElementById("cover");
+  cover.addEventListener("touchstart", e => { start = e.touches[0]; }, { passive: true });
+  cover.addEventListener("touchend", e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+    press(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "Right" : "Left") : (dy > 0 ? "Down" : "Up"));
+  }, { passive: true });
+  // The Light/Dark button always leaves the secret screen.
+  document.querySelectorAll(".theme-toggle").forEach(b => b.addEventListener("click", () => { root.classList.remove("sepia"); store(false); }));
+})();
+;
+/* Scroll bar under the tabs, filled one chunky block at a time. */
+(function () {
+  const bars = [...document.querySelectorAll(".sheet-head .tabs")].map(tabs => {
+    const bar = document.createElement("div");
+    bar.className = "scrollbar";
+    bar.setAttribute("aria-hidden", "true");
+    bar.append(document.createElement("i"));
+    tabs.after(bar);
+    return bar;
+  });
+  function fill() {
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const done = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
+    bars.forEach(bar => {
+      const width = bar.clientWidth - 4;
+      if (width > 0) bar.firstChild.style.width = Math.min(width, Math.ceil(done * width / 13) * 13) + "px";
+    });
+  }
+  addEventListener("scroll", fill, { passive: true });
+  addEventListener("resize", fill);
+  new ResizeObserver(fill).observe(document.body);
+})();
+;
+/* Scan and data readout beside the open photo. Tap the photo or press I to hide or show it. */
+(function () {
+  const box = document.createElement("div");
+  box.id = "readout";
+  box.hidden = true;
+  stage.append(box);
+  const scan = document.createElement("div");
+  scan.id = "scan";
+  scan.hidden = true;
+  stage.append(scan);
+  let scanToken = 0;
+  // Keep the arrows centred under the picture, not under the whole screen.
+  if ("ResizeObserver" in window) {
+    const centre = new ResizeObserver(() => {
+      const beside = !box.hidden && getComputedStyle(stage).flexDirection === "row";
+      const mid = big.offsetLeft + big.offsetWidth / 2;
+      prevBtn.style.left = beside ? (mid - 82) + "px" : "";
+      nextBtn.style.left = beside ? (mid + 18) + "px" : "";
+    });
+    [stage, big, box].forEach(el => centre.observe(el));
+  }
+  scan.addEventListener("animationend", () => { scan.hidden = true; });
+  window.addEventListener("resize", () => { scan.hidden = true; });
+  let on = true;
+
+  function add(tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+  function draw() {
+    const item = items[current];
+    box.hidden = !on || !viewer.open || !item || item.id.startsWith("designs-");
+    box.style.visibility = "";
+    scan.hidden = true;
+    if (box.hidden) return;
+    const name = item.caption || item.id.split("-")[0];
+    const title = add("p", "ro-title", "[ " + name + " ]");
+    const table = add("div", "ro-rows", "");
+    const rows = (shots[item.thumb] || []).concat([[item.w + "X" + item.h, "PIXELS"]]);
+    // Labels appear first, then their values.
+    rows.forEach((row, i) => {
+      const value = add("b", "", row[0]), label = add("span", "", row[1]);
+      label.style.animationDelay = (2.15 + i * 0.1) + "s";
+      value.style.animationDelay = (2.65 + i * 0.1) + "s";
+      table.append(value, label);
+    });
+    box.replaceChildren(title, table, add("p", "ro-hint", "[ tap photo to hide ]"));
+    title.style.fontSize = "";
+    for (let size = parseFloat(getComputedStyle(title).fontSize); title.scrollWidth > title.clientWidth && size > 12; ) title.style.fontSize = --size + "px";
+    // Sweep the scan line once, only after the picture has finished appearing.
+    const token = ++scanToken;
+    Promise.all(big.getAnimations().map(a => a.finished)).then(() => {
+      if (token !== scanToken || box.hidden) return;
+      scan.style.left = big.offsetLeft + "px";
+      scan.style.top = big.offsetTop + "px";
+      scan.style.width = big.offsetWidth + "px";
+      scan.style.height = big.offsetHeight + "px";
+      scan.hidden = false;
+    }).catch(() => {});
+  }
+
+  big.addEventListener("load", draw);
+  // Keep the readout off while the next photo loads.
+  new MutationObserver(() => {
+    if (/is-(loading|error)/.test(viewer.className)) { box.style.visibility = "hidden"; scan.hidden = true; }
+  }).observe(viewer, { attributes: true, attributeFilter: ["class"] });
+  // Reopening the same photo may not fire "load" again.
+  new MutationObserver(() => {
+    if (viewer.open && big.complete && !viewer.classList.contains("is-loading")) draw();
+    else box.hidden = scan.hidden = true;
+  }).observe(viewer, { attributes: true, attributeFilter: ["open"] });
+
+  let start = null;
+  big.addEventListener("pointerdown", e => { start = [e.clientX, e.clientY]; });
+  big.addEventListener("pointerup", e => {
+    if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) <= 10) { on = !on; draw(); }
+    start = null;
+  });
+  document.addEventListener("keydown", e => {
+    if (viewer.open && e.key.toLowerCase() === "i" && !e.ctrlKey && !e.metaKey && !e.altKey) { on = !on; draw(); }
+  });
+})();
